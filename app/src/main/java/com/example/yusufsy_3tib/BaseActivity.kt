@@ -6,6 +6,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.yusufsy_3tib.catatan.CatatanFragment
+import com.example.yusufsy_3tib.viral.ViralFragment
 import com.example.yusufsy_3tib.databinding.ActivityBaseBinding
 
 class BaseActivity : AppCompatActivity() {
@@ -42,6 +43,10 @@ class BaseActivity : AppCompatActivity() {
                 }
                 R.id.nav_catatan -> {
                     replaceFragment(CatatanFragment())
+                    true
+                }
+                R.id.nav_viral -> {
+                    replaceFragment(ViralFragment())
                     true
                 }
                 else -> false

@@ -100,4 +100,44 @@
     <string name="dialog_hapus_pesan">Yakin ingin menghapus catatan ini?</string>
     <string name="btn_ya">Ya</string>
     <string name="btn_batal">Batal</string>
+
+    <!-- Tambahan Pertemuan 13: REST API Supabase + Retrofit (Wisata Viral & Ulasan Viral) -->
+    <string name="menu_viral">Viral</string>
+    <string name="title_viral">Wisata Viral</string>
+    <string name="title_form_viral_tambah">Tambah Destinasi Viral</string>
+    <string name="title_form_viral_edit">Edit Destinasi Viral</string>
+    <string name="hint_nama_viral">Nama Destinasi</string>
+    <string name="hint_lokasi_viral">Lokasi (mis. Bukittinggi)</string>
+    <string name="hint_kategori_viral">Kategori (mis. Alam)</string>
+    <string name="hint_deskripsi_viral">Deskripsi Singkat</string>
+    <string name="btn_simpan_viral">Simpan</string>
+    <string name="btn_update_viral">Update</string>
+    <string name="btn_hapus_viral">Hapus</string>
+    <string name="empty_viral">Belum ada destinasi viral</string>
+    <string name="label_lihat_ulasan">Lihat ulasan ›</string>
+    <string name="cd_tambah_viral">Tambah destinasi viral</string>
+    <string name="cd_edit_viral">Edit destinasi</string>
+    <string name="cd_hapus_viral">Hapus destinasi</string>
+    <string name="dialog_hapus_viral_judul">Hapus Destinasi</string>
+    <string name="dialog_hapus_viral_pesan">Hapus destinasi %1$s?</string>
+    <string name="toast_gagal_muat_viral">Gagal memuat daftar destinasi</string>
+    <string name="toast_gagal_kode">Gagal: %1$d</string>
+    <string name="toast_koneksi_gagal">Koneksi gagal</string>
+
+    <string name="title_ulasan_viral">Ulasan %1$s</string>
+    <string name="title_form_ulasan_tambah">Tambah Ulasan</string>
+    <string name="title_form_ulasan_edit">Edit Ulasan</string>
+    <string name="label_destinasi_ulasan">Destinasi: %1$s</string>
+    <string name="hint_nama_pengunjung">Nama Pengunjung</string>
+    <string name="hint_rating">Rating (1-5)</string>
+    <string name="hint_komentar">Komentar</string>
+    <string name="format_rating">★ %1$s / 5</string>
+    <string name="empty_ulasan_viral">Belum ada ulasan untuk destinasi ini</string>
+    <string name="cd_tambah_ulasan">Tambah ulasan</string>
+    <string name="cd_edit_ulasan">Edit ulasan</string>
+    <string name="cd_hapus_ulasan">Hapus ulasan</string>
+    <string name="dialog_hapus_ulasan_judul">Hapus Ulasan</string>
+    <string name="dialog_hapus_ulasan_pesan">Hapus ulasan dari %1$s?</string>
+    <string name="toast_gagal_muat_ulasan">Gagal memuat ulasan</string>
+    <string name="toast_rating_tidak_valid">Rating harus angka 1 sampai 5</string>
 </resources>

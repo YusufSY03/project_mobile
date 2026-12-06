@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -41,6 +42,17 @@
             android:exported="false" />
         <activity
             android:name=".catatan.CatatanFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".viral.ViralFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".viral.UlasanViralActivity"
+            android:exported="false" />
+        <activity
+            android:name=".viral.UlasanViralFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
