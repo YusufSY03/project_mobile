@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nature_terracotta"
+    android:background="@color/terakota"
     android:padding="24dp">
 
     <!-- Kartu Gambar Ilustrasi Logo -->
@@ -26,10 +26,10 @@
             android:id="@+id/imgTutorial3"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="@string/tutorial_title_3"
+            android:contentDescription="Wishlist dan Profil"
             android:padding="24dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/logo" />
+            android:src="@drawable/img_logo" />
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Judul Halaman -->
@@ -40,7 +40,7 @@
         android:layout_marginBottom="12dp"
         android:fontFamily="@font/merriweatherextrabold"
         android:gravity="center"
-        android:text="@string/tutorial_title_3"
+        android:text="Wishlist dan Profil"
         android:textColor="@color/white"
         android:textSize="24sp"
         android:textStyle="bold"
@@ -74,8 +74,8 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="76dp"
         android:backgroundTint="@color/white"
-        android:text="@string/btn_mulai"
-        android:textColor="@color/nature_text_dark"
+        android:text="Mulai"
+        android:textColor="@color/teks_gelap"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

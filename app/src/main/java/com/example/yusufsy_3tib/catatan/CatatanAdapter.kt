@@ -4,7 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.yusufsy_3tib.R
-import com.example.yusufsy_3tib.data.entity.CatatanEntity
+import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.databinding.ItemCatatanBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -38,12 +38,12 @@ class CatatanAdapter(
         holder.binding.btnDelete.setOnClickListener {
             val context = holder.itemView.context
             MaterialAlertDialogBuilder(context)
-                .setTitle(context.getString(R.string.dialog_hapus_judul))
+                .setTitle("Hapus Catatan")
                 .setMessage(context.getString(R.string.dialog_hapus_pesan))
-                .setPositiveButton(context.getString(R.string.btn_ya)) { _, _ ->
+                .setPositiveButton("Ya") { _, _ ->
                     onDelete(catatan)
                 }
-                .setNegativeButton(context.getString(R.string.btn_batal), null)
+                .setNegativeButton("Batal", null)
                 .show()
         }
     }

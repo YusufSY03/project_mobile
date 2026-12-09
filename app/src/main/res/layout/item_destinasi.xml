@@ -10,9 +10,9 @@
         android:id="@+id/imgDestinasi"
         android:layout_width="80dp"
         android:layout_height="80dp"
-        android:contentDescription="@string/default_destinasi_wisata"
+        android:contentDescription="Destinasi Wisata"
         android:scaleType="centerCrop"
-        android:background="@color/image_placeholder" />
+        android:background="@color/abu_placeholder" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,7 +24,7 @@
             android:id="@+id/tvNamaDestinasi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/nature_text_dark"
+            android:textColor="@color/teks_gelap"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -35,7 +35,7 @@
             android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="@color/nature_text_hint"
+            android:textColor="@color/teks_abu"
             android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>

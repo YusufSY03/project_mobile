@@ -1,8 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.YusufSy_3TIB" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.YusufSy_3TIB" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/hijau_utama</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/hijau_muda</item>
+        <item name="colorOnPrimaryContainer">@color/hijau_gelap</item>
+        <item name="colorSecondary">@color/terakota</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorTertiary">@color/emas</item>
+        <item name="android:colorBackground">@color/krem_latar</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/teks_gelap</item>
+        <item name="colorOnSurfaceVariant">@color/teks_abu</item>
+        <item name="colorOutline">@color/abu_garis</item>
     </style>
 
     <style name="Theme.YusufSy_3TIB" parent="Base.Theme.YusufSy_3TIB" />

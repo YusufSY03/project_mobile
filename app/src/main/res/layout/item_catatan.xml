@@ -17,7 +17,7 @@
             android:id="@+id/tvJudul"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/nature_text_dark"
+            android:textColor="@color/teks_gelap"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/button"
+            android:textColor="@color/hijau_utama"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -35,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="@color/nature_text_hint"
+            android:textColor="@color/teks_abu"
             android:textSize="14sp" />
     </LinearLayout>
 
@@ -43,7 +43,7 @@
         android:id="@+id/btnDelete"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:contentDescription="@string/dialog_hapus_judul"
+        android:contentDescription="Hapus Catatan"
         android:padding="12dp"
         android:src="@android:drawable/ic_menu_delete" />
 

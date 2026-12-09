@@ -7,9 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.yusufsy_3tib.R
-import com.example.yusufsy_3tib.data.AppDatabase
-import com.example.yusufsy_3tib.data.entity.CatatanEntity
+import com.example.yusufsy_3tib.data.local.AppDatabase
+import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.databinding.ActivityCatatanFormBinding
 import kotlinx.coroutines.launch
 
@@ -44,7 +43,7 @@ class CatatanFormActivity : AppCompatActivity() {
             if (judul.isBlank() || destinasi.isBlank() || isiCatatan.isBlank()) {
                 Toast.makeText(
                     this,
-                    getString(R.string.toast_isi_semua_kolom),
+                    "Isi semua kolom!",
                     Toast.LENGTH_SHORT
                 ).show()
                 return@setOnClickListener
@@ -65,7 +64,7 @@ class CatatanFormActivity : AppCompatActivity() {
                     binding.btnSimpanCatatan.isEnabled = true
                     Toast.makeText(
                         this@CatatanFormActivity,
-                        getString(R.string.toast_gagal_simpan),
+                        "Gagal menyimpan catatan",
                         Toast.LENGTH_SHORT
                     ).show()
                 }

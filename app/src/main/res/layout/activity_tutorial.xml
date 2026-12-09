@@ -17,7 +17,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
-        app:dotsColor="@color/gray_light"
+        app:dotsColor="@color/abu_garis"
         app:selectedDotColor="@color/white"
         app:dotsSize="10dp"
         app:dotsSpacing="6dp"

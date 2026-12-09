@@ -3,141 +3,24 @@
     <!-- Nama Aplikasi Sesuai Grand Design -->
     <string name="app_name">Jelajah Ranah Minang</string>
 
-    <!-- Sapaan User-->
-    <string name="greeting_user">Halo, %s!</string>
-    <string name="default_username">Pengguna</string>
-
-    <!-- Halaman Login -->
-    <string name="title_login">Selamat Datang</string>
-    <string name="hint_username">Masukkan Username</string>
-    <string name="hint_password">Masukkan Password</string>
-    <string name="btn_login">Login</string>
-    <string name="dialog_login_failed_title">Login Gagal</string>
-    <string name="dialog_login_failed_msg">Silahkan coba lagi</string>
-    <string name="dialog_ok">OK</string>
-
-    <!-- Navigasi Bawah (Bottom Navigation) -->
-    <string name="menu_beranda">Beranda</string>
-    <string name="menu_wishlist">Wishlist</string>
-    <string name="menu_profil">Profil</string>
-
     <!-- Halaman Beranda -->
-    <string name="title_pilih_daerah">Pilih Daerah</string>
     <string name="subtitle_pilih_daerah">Temukan destinasi wisata di Sumatera Barat</string>
-    <string name="daerah_bukittinggi">Bukittinggi</string>
-    <string name="sub_bukittinggi">Jam Gadang &amp; Ngarai Sianok</string>
     <string name="daerah_lima_puluh_kota">Kab. Lima Puluh Kota</string>
-    <string name="sub_lima_puluh_kota">Lembah Harau &amp; Kelok 9</string>
-    <string name="daerah_tanah_datar">Kab. Tanah Datar</string>
-    <string name="daerah_pesisir_selatan">Kab. Pesisir Selatan</string>
-    <string name="label_daerah_lainnya">DAERAH LAINNYA</string>
     <string name="card_dummy_padang">Kota Padang (Segera Hadir)</string>
 
-    <!-- Halaman Wishlist & Profil -->
-    <string name="title_wishlist">Wishlist Tersimpan</string>
-    <string name="title_profil">Profil Pengguna</string>
-    <string name="toast_open_menu">Membuka %s</string>
-
-    <!-- Teks Chip Filter Kategori (Part B) -->
-    <string name="chip_semua">Semua</string>
-    <string name="chip_alam">Alam</string>
-    <string name="chip_sejarah">Sejarah</string>
-    <string name="chip_budaya">Budaya</string>
-
     <!-- Menu SimpleAdapter ProfilFragment -->
-    <string name="menu_bantuan_title">Pusat Bantuan</string>
     <string name="menu_bantuan_desc">Panduan dan solusi masalah</string>
-    <string name="menu_tentang_title">Tentang Aplikasi</string>
     <string name="menu_tentang_desc">Versi aplikasi Jelajah Ranah Minang V1.0</string>
-    <string name="menu_syarat_title">Syarat &amp; Ketentuan</string>
-    <string name="menu_syarat_desc">Kebijakan privasi pengguna</string>
 
-    <!-- Halaman Detail Destinasi -->
-    <string name="title_detail_destinasi">Detail Destinasi</string>
-    <string name="default_daftar_destinasi">Daftar Destinasi</string>
-    <string name="default_destinasi_wisata">Destinasi Wisata</string>
-    <string name="default_deskripsi_kosong">Deskripsi tidak tersedia.</string>
-
-    <!-- Tombol & Dialog Aksi -->
-    <string name="btn_lihat_detail">Lihat Detail</string>
-    <string name="btn_logout">Log Out</string>
-    <string name="btn_kembali">Kembali</string>
-    <string name="dialog_logout_title">Konfirmasi Log Out</string>
+    <!-- Dialog Aksi -->
     <string name="dialog_logout_msg">Apakah Anda yakin ingin melakukan Log Out?</string>
-    <string name="dialog_ya">Ya</string>
-    <string name="dialog_tidak">Tidak</string>
 
-    <!-- Halaman Tutorial Onboarding (Part C) -->
-    <string name="tutorial_title_1">Pilih Daerah Wisata</string>
+    <!-- Halaman Tutorial Onboarding -->
     <string name="tutorial_desc_1">Ketuk salah satu daerah di Beranda untuk melihat destinasi viralnya.</string>
-    <string name="tutorial_title_2">Lihat Detail Destinasi</string>
     <string name="tutorial_desc_2">Ketuk destinasi untuk melihat foto dan deskripsi lengkapnya.</string>
-    <string name="tutorial_title_3">Wishlist dan Profil</string>
     <string name="tutorial_desc_3">Lihat daftar destinasi pilihan di Wishlist, dan kelola akunmu di Profil.</string>
-    <string name="btn_lewati">Lewati</string>
-    <string name="btn_mulai">Mulai</string>
 
-    <!-- Aksesibilitas -->
-    <string name="cd_logo">Logo Aplikasi</string>
-
-    <!-- Tambahan Pertemuan 10: TabLayout & RecyclerView Ulasan -->
-    <string name="tab_informasi">Informasi</string>
-    <string name="tab_ulasan">Ulasan</string>
-    <string name="label_lokasi_kategori">Kategori Wisata: %1$s</string>
-    <string name="toast_klik_ulasan">Ulasan dari %1$s (%2$s)</string>
-
-    <!-- Tambahan Pertemuan 12: Room Database Catatan Perjalanan -->
-    <string name="menu_catatan">Catatan</string>
-    <string name="title_catatan">Catatan Perjalanan</string>
-    <string name="title_form_catatan">Tambah Catatan</string>
-    <string name="hint_judul_catatan">Judul Catatan</string>
+    <!-- Catatan Perjalanan -->
     <string name="hint_destinasi_catatan">Destinasi (mis. Jam Gadang)</string>
-    <string name="hint_isi_catatan">Isi Rencana Perjalanan</string>
-    <string name="btn_simpan_catatan">Simpan Catatan</string>
-    <string name="toast_isi_semua_kolom">Isi semua kolom!</string>
-    <string name="toast_gagal_simpan">Gagal menyimpan catatan</string>
-    <string name="dialog_hapus_judul">Hapus Catatan</string>
     <string name="dialog_hapus_pesan">Yakin ingin menghapus catatan ini?</string>
-    <string name="btn_ya">Ya</string>
-    <string name="btn_batal">Batal</string>
-
-    <!-- Tambahan Pertemuan 13: REST API Supabase + Retrofit (Wisata Viral & Ulasan Viral) -->
-    <string name="menu_viral">Viral</string>
-    <string name="title_viral">Wisata Viral</string>
-    <string name="title_form_viral_tambah">Tambah Destinasi Viral</string>
-    <string name="title_form_viral_edit">Edit Destinasi Viral</string>
-    <string name="hint_nama_viral">Nama Destinasi</string>
-    <string name="hint_lokasi_viral">Lokasi (mis. Bukittinggi)</string>
-    <string name="hint_kategori_viral">Kategori (mis. Alam)</string>
-    <string name="hint_deskripsi_viral">Deskripsi Singkat</string>
-    <string name="btn_simpan_viral">Simpan</string>
-    <string name="btn_update_viral">Update</string>
-    <string name="btn_hapus_viral">Hapus</string>
-    <string name="empty_viral">Belum ada destinasi viral</string>
-    <string name="label_lihat_ulasan">Lihat ulasan ›</string>
-    <string name="cd_tambah_viral">Tambah destinasi viral</string>
-    <string name="cd_edit_viral">Edit destinasi</string>
-    <string name="cd_hapus_viral">Hapus destinasi</string>
-    <string name="dialog_hapus_viral_judul">Hapus Destinasi</string>
-    <string name="dialog_hapus_viral_pesan">Hapus destinasi %1$s?</string>
-    <string name="toast_gagal_muat_viral">Gagal memuat daftar destinasi</string>
-    <string name="toast_gagal_kode">Gagal: %1$d</string>
-    <string name="toast_koneksi_gagal">Koneksi gagal</string>
-
-    <string name="title_ulasan_viral">Ulasan %1$s</string>
-    <string name="title_form_ulasan_tambah">Tambah Ulasan</string>
-    <string name="title_form_ulasan_edit">Edit Ulasan</string>
-    <string name="label_destinasi_ulasan">Destinasi: %1$s</string>
-    <string name="hint_nama_pengunjung">Nama Pengunjung</string>
-    <string name="hint_rating">Rating (1-5)</string>
-    <string name="hint_komentar">Komentar</string>
-    <string name="format_rating">★ %1$s / 5</string>
-    <string name="empty_ulasan_viral">Belum ada ulasan untuk destinasi ini</string>
-    <string name="cd_tambah_ulasan">Tambah ulasan</string>
-    <string name="cd_edit_ulasan">Edit ulasan</string>
-    <string name="cd_hapus_ulasan">Hapus ulasan</string>
-    <string name="dialog_hapus_ulasan_judul">Hapus Ulasan</string>
-    <string name="dialog_hapus_ulasan_pesan">Hapus ulasan dari %1$s?</string>
-    <string name="toast_gagal_muat_ulasan">Gagal memuat ulasan</string>
-    <string name="toast_rating_tidak_valid">Rating harus angka 1 sampai 5</string>
 </resources>

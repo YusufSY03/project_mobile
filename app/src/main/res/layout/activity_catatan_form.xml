@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_background">
+    android:background="@color/krem_latar">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="?attr/actionBarSize"
-        android:background="@color/button"
-        app:title="@string/title_form_catatan"
+        android:background="@color/hijau_utama"
+        app:title="Tambah Catatan"
         app:titleTextColor="@color/white"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationIconTint="@color/white"
@@ -40,7 +40,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_judul_catatan">
+                android:hint="Judul Catatan">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etJudul"
@@ -64,7 +64,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="@string/hint_isi_catatan">
+                android:hint="Isi Rencana Perjalanan">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etIsiCatatan"
@@ -83,8 +83,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:backgroundTint="@color/button"
-        android:text="@string/btn_simpan_catatan"
+        android:backgroundTint="@color/hijau_utama"
+        android:text="Simpan Catatan"
         android:textColor="@color/white"
         app:layout_constraintTop_toBottomOf="@id/cardForm"
         app:layout_constraintStart_toStartOf="parent"

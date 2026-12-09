@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_background">
+    android:background="@color/krem_latar">
 
     <!-- Header Gelombang -->
     <View
@@ -56,8 +56,8 @@
                 android:id="@+id/tvGreeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/greeting_user"
-                android:textColor="@color/nature_lake_blue"
+                android:text="Halo, %s!"
+                android:textColor="@color/biru_danau"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -65,8 +65,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/title_pilih_daerah"
-                android:textColor="@color/nature_text_dark"
+                android:text="Pilih Daerah"
+                android:textColor="@color/teks_gelap"
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -76,7 +76,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="16dp"
                 android:text="@string/subtitle_pilih_daerah"
-                android:textColor="@color/nature_text_hint"
+                android:textColor="@color/teks_abu"
                 android:textSize="14sp" />
 
             <!-- Grid 2 Kolom untuk Kartu Daerah -->
@@ -108,7 +108,7 @@
                             android:id="@+id/imgBukittinggi"
                             android:layout_width="match_parent"
                             android:layout_height="110dp"
-                            android:contentDescription="@string/daerah_bukittinggi"
+                            android:contentDescription="Bukittinggi"
                             android:scaleType="centerCrop"
                             android:src="@drawable/jam_gadang" />
 
@@ -117,8 +117,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:padding="12dp"
-                            android:text="@string/daerah_bukittinggi"
-                            android:textColor="@color/nature_text_dark"
+                            android:text="Bukittinggi"
+                            android:textColor="@color/teks_gelap"
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -156,7 +156,7 @@
                             android:layout_height="wrap_content"
                             android:padding="12dp"
                             android:text="@string/daerah_lima_puluh_kota"
-                            android:textColor="@color/nature_text_dark"
+                            android:textColor="@color/teks_gelap"
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -184,7 +184,7 @@
                             android:id="@+id/imgTanahDatar"
                             android:layout_width="match_parent"
                             android:layout_height="110dp"
-                            android:contentDescription="@string/daerah_tanah_datar"
+                            android:contentDescription="Kab. Tanah Datar"
                             android:scaleType="centerCrop"
                             android:src="@drawable/pagaruyuang" />
 
@@ -193,8 +193,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:padding="12dp"
-                            android:text="@string/daerah_tanah_datar"
-                            android:textColor="@color/nature_text_dark"
+                            android:text="Kab. Tanah Datar"
+                            android:textColor="@color/teks_gelap"
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -222,7 +222,7 @@
                             android:id="@+id/imgPesisirSelatan"
                             android:layout_width="match_parent"
                             android:layout_height="110dp"
-                            android:contentDescription="@string/daerah_pesisir_selatan"
+                            android:contentDescription="Kab. Pesisir Selatan"
                             android:scaleType="centerCrop"
                             android:src="@drawable/mandeh1" />
 
@@ -231,8 +231,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:padding="12dp"
-                            android:text="@string/daerah_pesisir_selatan"
-                            android:textColor="@color/nature_text_dark"
+                            android:text="Kab. Pesisir Selatan"
+                            android:textColor="@color/teks_gelap"
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -246,15 +246,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
-                android:text="@string/label_daerah_lainnya"
-                android:textColor="@color/nature_text_hint"
+                android:text="DAERAH LAINNYA"
+                android:textColor="@color/teks_abu"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/gray_light"
+                app:cardBackgroundColor="@color/abu_garis"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="0dp">
 
@@ -263,7 +263,7 @@
                     android:layout_height="wrap_content"
                     android:padding="20dp"
                     android:text="@string/card_dummy_padang"
-                    android:textColor="@color/gray_text_disabled"
+                    android:textColor="@color/abu_nonaktif"
                     android:textSize="16sp"
                     android:textStyle="bold" />
             </com.google.android.material.card.MaterialCardView>

@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_background">
+    android:background="@color/krem_latar">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbarProfil"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/button"
+        android:background="@color/hijau_utama"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="@font/merriweatherextrabold"
-            android:text="@string/title_profil"
+            android:text="Profil Pengguna"
             android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -42,8 +42,8 @@
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
-        android:backgroundTint="@color/nature_terracotta"
-        android:text="@string/btn_logout"
+        android:backgroundTint="@color/terakota"
+        android:text="Log Out"
         android:textColor="@color/white"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

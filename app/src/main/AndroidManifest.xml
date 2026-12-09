@@ -13,15 +13,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.YusufSy_3TIB">
         <activity
-            android:name=".LoginActivity"
+            android:name=".auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DetailActivity"
+            android:name=".detail.DetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".SplashScreenActivity"
+            android:name=".splash.SplashScreenActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -31,28 +31,17 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".BaseActivity"
+            android:name=".main.BaseActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DaerahActivity"
+            android:name=".daerah.DaerahActivity"
             android:exported="false" />
         <activity
-            android:name=".tutorial.TutorialActivity"
+            android:name=".onboarding.TutorialActivity"
             android:exported="false" />
         <activity
             android:name=".catatan.CatatanFormActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".viral.ViralFormActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".viral.UlasanViralActivity"
-            android:exported="false" />
-        <activity
-            android:name=".viral.UlasanViralFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
