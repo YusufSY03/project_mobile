@@ -5,17 +5,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.example.yusufsy_3tib.databinding.FragmentTutorial1Binding
+import com.example.yusufsy_3tib.databinding.FragmentOnboarding1Binding
 
-class Tutorial1Fragment : Fragment() {
-    private var _binding: FragmentTutorial1Binding? = null
+class Onboarding1Fragment : Fragment() {
+    private var _binding: FragmentOnboarding1Binding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentTutorial1Binding.inflate(inflater, container, false)
+        _binding = FragmentOnboarding1Binding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -24,7 +24,7 @@ class Tutorial1Fragment : Fragment() {
 
         // Tombol Lewati untuk langsung mengakhiri tutorial
         binding.btnLewati.setOnClickListener {
-            (requireActivity() as TutorialActivity).selesaiTutorial()
+            (requireActivity() as OnboardingActivity).selesaiTutorial()
         }
     }
 

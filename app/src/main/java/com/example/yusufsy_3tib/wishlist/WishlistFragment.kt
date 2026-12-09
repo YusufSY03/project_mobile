@@ -26,7 +26,7 @@ class WishlistFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         // Tampilan awal: tampilkan semua destinasi wishlist
-        binding.listViewDestinasi.adapter = DestinasiAdapter(requireContext(), daftarWishlist)
+        binding.lvDestinasi.adapter = DestinasiAdapter(requireContext(), daftarWishlist)
 
         // Filter kategori menggunakan ChipGroup
         binding.chipGroupKategori.setOnCheckedStateChangeListener { _, checkedIds ->
@@ -40,7 +40,7 @@ class WishlistFragment : Fragment() {
             }
 
             // Pasang adapter baru dengan data hasil saringan
-            binding.listViewDestinasi.adapter = DestinasiAdapter(requireContext(), hasilFilter)
+            binding.lvDestinasi.adapter = DestinasiAdapter(requireContext(), hasilFilter)
         }
     }
 

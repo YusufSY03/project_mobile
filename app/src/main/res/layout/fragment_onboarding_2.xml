@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hijau_utama"
+    android:background="@color/biru_danau"
     android:padding="24dp">
 
     <!-- Tombol Lewati -->
@@ -21,58 +21,58 @@
 
     <!-- Kartu Gambar Ilustrasi -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardIlustrasi1"
+        android:id="@+id/cardIlustrasi"
         android:layout_width="220dp"
         android:layout_height="220dp"
         android:layout_marginBottom="32dp"
         app:cardCornerRadius="24dp"
         app:cardElevation="4dp"
         app:strokeWidth="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/tvJudulTutorial1"
+        app:layout_constraintBottom_toTopOf="@+id/tvJudul"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnLewati"
         app:layout_constraintVertical_chainStyle="packed">
 
         <ImageView
-            android:id="@+id/imgTutorial1"
+            android:id="@+id/imgIlustrasi"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Pilih Daerah Wisata"
+            android:contentDescription="Lihat Detail Destinasi"
             android:scaleType="centerCrop"
-            android:src="@drawable/jam_gadang" />
+            android:src="@drawable/lembah_harau" />
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Judul Halaman -->
     <TextView
-        android:id="@+id/tvJudulTutorial1"
+        android:id="@+id/tvJudul"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:fontFamily="@font/merriweatherextrabold"
+        android:fontFamily="@font/merriweather_extrabold"
         android:gravity="center"
-        android:text="Pilih Daerah Wisata"
+        android:text="Lihat Detail Destinasi"
         android:textColor="@color/white"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/tvDeskripsiTutorial1"
+        app:layout_constraintBottom_toTopOf="@+id/tvDeskripsi"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cardIlustrasi1" />
+        app:layout_constraintTop_toBottomOf="@+id/cardIlustrasi" />
 
     <!-- Deskripsi Halaman -->
     <TextView
-        android:id="@+id/tvDeskripsiTutorial1"
+        android:id="@+id/tvDeskripsi"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:lineSpacingExtra="4dp"
-        android:text="@string/tutorial_desc_1"
+        android:text="@string/tutorial_desc_2"
         android:textColor="@color/white"
         android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvJudulTutorial1" />
+        app:layout_constraintTop_toBottomOf="@+id/tvJudul" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

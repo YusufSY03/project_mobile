@@ -29,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:fontFamily="@font/merriweatherextrabold"
+            android:fontFamily="@font/merriweather_extrabold"
             android:text="@string/app_name"
             android:textColor="@color/white"
             android:textSize="20sp"
@@ -53,7 +53,7 @@
 
             <!-- Sapaan Pengguna -->
             <TextView
-                android:id="@+id/tvGreeting"
+                android:id="@+id/tvSapaan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Halo, %s!"
@@ -81,7 +81,7 @@
 
             <!-- Grid 2 Kolom untuk Kartu Daerah -->
             <androidx.gridlayout.widget.GridLayout
-                android:id="@+id/gridLayoutDaerah"
+                android:id="@+id/gridDaerah"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:columnCount="2">

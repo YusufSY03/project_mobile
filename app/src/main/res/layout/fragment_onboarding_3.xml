@@ -8,7 +8,7 @@
 
     <!-- Kartu Gambar Ilustrasi Logo -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardIlustrasi3"
+        android:id="@+id/cardIlustrasi"
         android:layout_width="220dp"
         android:layout_height="220dp"
         android:layout_marginBottom="32dp"
@@ -16,14 +16,14 @@
         app:cardCornerRadius="24dp"
         app:cardElevation="4dp"
         app:strokeWidth="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/tvJudulTutorial3"
+        app:layout_constraintBottom_toTopOf="@+id/tvJudul"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed">
 
         <ImageView
-            android:id="@+id/imgTutorial3"
+            android:id="@+id/imgIlustrasi"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="Wishlist dan Profil"
@@ -34,24 +34,24 @@
 
     <!-- Judul Halaman -->
     <TextView
-        android:id="@+id/tvJudulTutorial3"
+        android:id="@+id/tvJudul"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:fontFamily="@font/merriweatherextrabold"
+        android:fontFamily="@font/merriweather_extrabold"
         android:gravity="center"
         android:text="Wishlist dan Profil"
         android:textColor="@color/white"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/tvDeskripsiTutorial3"
+        app:layout_constraintBottom_toTopOf="@+id/tvDeskripsi"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cardIlustrasi3" />
+        app:layout_constraintTop_toBottomOf="@+id/cardIlustrasi" />
 
     <!-- Deskripsi Halaman -->
     <TextView
-        android:id="@+id/tvDeskripsiTutorial3"
+        android:id="@+id/tvDeskripsi"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
@@ -63,7 +63,7 @@
         app:layout_constraintBottom_toTopOf="@+id/btnMulai"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvJudulTutorial3" />
+        app:layout_constraintTop_toBottomOf="@+id/tvJudul" />
 
     <!-- Tombol Mulai (Posisi di atas DotsIndicator) -->
     <Button

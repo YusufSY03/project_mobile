@@ -35,7 +35,7 @@ class CatatanAdapter(
         holder.binding.tvDestinasi.text = catatan.destinasi
         holder.binding.tvIsiCatatan.text = catatan.isiCatatan
 
-        holder.binding.btnDelete.setOnClickListener {
+        holder.binding.btnHapus.setOnClickListener {
             val context = holder.itemView.context
             MaterialAlertDialogBuilder(context)
                 .setTitle("Hapus Catatan")

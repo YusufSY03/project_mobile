@@ -4,18 +4,18 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.yusufsy_3tib.data.model.UlasanModel
-import com.example.yusufsy_3tib.databinding.ItemUlasanBinding
+import com.example.yusufsy_3tib.databinding.ItemDetailUlasanBinding
 
 class UlasanAdapter(
     private val ulasanList: List<UlasanModel>,
     private val onItemClick: (UlasanModel) -> Unit
 ) : RecyclerView.Adapter<UlasanAdapter.UlasanViewHolder>() {
 
-    inner class UlasanViewHolder(val binding: ItemUlasanBinding) :
+    inner class UlasanViewHolder(val binding: ItemDetailUlasanBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UlasanViewHolder {
-        val binding = ItemUlasanBinding.inflate(
+        val binding = ItemDetailUlasanBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
         return UlasanViewHolder(binding)
@@ -25,8 +25,8 @@ class UlasanAdapter(
         val item = ulasanList[position]
         with(holder.binding) {
             tvNamaPengunjung.text = item.namaPengunjung
-            tvRatingUlasan.text = item.rating
-            tvKomentarUlasan.text = item.komentar
+            tvRating.text = item.rating
+            tvKomentar.text = item.komentar
 
             root.setOnClickListener { onItemClick(item) }
         }

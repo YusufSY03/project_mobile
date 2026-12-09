@@ -12,7 +12,8 @@ import androidx.fragment.app.Fragment
 import com.example.yusufsy_3tib.R
 import com.example.yusufsy_3tib.auth.LoginActivity
 import com.example.yusufsy_3tib.databinding.FragmentProfilBinding
-import com.example.yusufsy_3tib.onboarding.TutorialActivity
+import com.example.yusufsy_3tib.onboarding.OnboardingActivity
+import com.example.yusufsy_3tib.util.Konstanta
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProfilFragment : Fragment() {
@@ -54,14 +55,14 @@ class ProfilFragment : Fragment() {
             arrayOf("title", "desc"),
             intArrayOf(android.R.id.text1, android.R.id.text2)
         )
-        binding.listViewProfil.adapter = adapter
+        binding.lvMenuProfil.adapter = adapter
 
         // Aksi saat item Simple ListView diklik
-        binding.listViewProfil.setOnItemClickListener { _, _, position, _ ->
+        binding.lvMenuProfil.setOnItemClickListener { _, _, position, _ ->
             if (position == 0) {
-                // Item 0: "Pusat Bantuan" -> Membuka ulang TutorialActivity (onboarding)
-                val intent = Intent(requireContext(), TutorialActivity::class.java)
-                intent.putExtra("DARI_AWAL", false)
+                // Item 0: "Pusat Bantuan" -> Membuka ulang OnboardingActivity
+                val intent = Intent(requireContext(), OnboardingActivity::class.java)
+                intent.putExtra(Konstanta.EXTRA_DARI_AWAL, false)
                 startActivity(intent)
             } else {
                 val selectedItem = listMenuProfil[position]
@@ -74,8 +75,8 @@ class ProfilFragment : Fragment() {
         }
 
         // Logika Tombol Log Out
-        binding.btnLogOut.setOnClickListener {
-            val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        binding.btnLogout.setOnClickListener {
+            val sharedPref = requireContext().getSharedPreferences(Konstanta.PREF_USER, Context.MODE_PRIVATE)
 
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Konfirmasi Log Out")

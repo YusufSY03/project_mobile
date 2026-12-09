@@ -40,7 +40,7 @@
     </LinearLayout>
 
     <ImageView
-        android:id="@+id/btnDelete"
+        android:id="@+id/btnHapus"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:contentDescription="Hapus Catatan"

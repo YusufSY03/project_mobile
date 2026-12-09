@@ -21,7 +21,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".splash.SplashScreenActivity"
+            android:name=".splash.SplashActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -38,7 +38,7 @@
             android:name=".daerah.DaerahActivity"
             android:exported="false" />
         <activity
-            android:name=".onboarding.TutorialActivity"
+            android:name=".onboarding.OnboardingActivity"
             android:exported="false" />
         <activity
             android:name=".catatan.CatatanFormActivity"

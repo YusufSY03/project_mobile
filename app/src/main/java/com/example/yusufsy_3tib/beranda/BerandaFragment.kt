@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.yusufsy_3tib.daerah.DaerahActivity
 import com.example.yusufsy_3tib.databinding.FragmentBerandaBinding
+import com.example.yusufsy_3tib.util.Konstanta
 
 class BerandaFragment : Fragment() {
     private var _binding: FragmentBerandaBinding? = null
@@ -27,32 +28,32 @@ class BerandaFragment : Fragment() {
 
         // Menampilkan sapaan user dari SharedPreferences
         val defaultUser = "Pengguna"
-        val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        val username = sharedPref.getString("username", defaultUser) ?: defaultUser
-        binding.tvGreeting.text = "Halo, $username!"
+        val sharedPref = requireContext().getSharedPreferences(Konstanta.PREF_USER, Context.MODE_PRIVATE)
+        val username = sharedPref.getString(Konstanta.KEY_USERNAME, defaultUser) ?: defaultUser
+        binding.tvSapaan.text = "Halo, $username!"
 
         // Navigasi klik kartu daerah ke DaerahActivity
         binding.cardBukittinggi.setOnClickListener {
             val intent = Intent(requireContext(), DaerahActivity::class.java)
-            intent.putExtra("NAMA_DAERAH", "Bukittinggi")
+            intent.putExtra(Konstanta.EXTRA_NAMA_DAERAH, "Bukittinggi")
             startActivity(intent)
         }
 
         binding.cardLimaPuluh.setOnClickListener {
             val intent = Intent(requireContext(), DaerahActivity::class.java)
-            intent.putExtra("NAMA_DAERAH", "Kab. Lima Puluh Kota")
+            intent.putExtra(Konstanta.EXTRA_NAMA_DAERAH, "Kab. Lima Puluh Kota")
             startActivity(intent)
         }
 
         binding.cardTanahDatar.setOnClickListener {
             val intent = Intent(requireContext(), DaerahActivity::class.java)
-            intent.putExtra("NAMA_DAERAH", "Kab. Tanah Datar")
+            intent.putExtra(Konstanta.EXTRA_NAMA_DAERAH, "Kab. Tanah Datar")
             startActivity(intent)
         }
 
         binding.cardPesisirSelatan.setOnClickListener {
             val intent = Intent(requireContext(), DaerahActivity::class.java)
-            intent.putExtra("NAMA_DAERAH", "Kab. Pesisir Selatan")
+            intent.putExtra(Konstanta.EXTRA_NAMA_DAERAH, "Kab. Pesisir Selatan")
             startActivity(intent)
         }
     }

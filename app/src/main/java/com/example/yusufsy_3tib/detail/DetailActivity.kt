@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.yusufsy_3tib.data.dummy.dataUlasanDestinasi
 import com.example.yusufsy_3tib.data.dummy.ulasanDefault
 import com.example.yusufsy_3tib.databinding.ActivityDetailBinding
+import com.example.yusufsy_3tib.util.Konstanta
 import com.google.android.material.tabs.TabLayoutMediator
 
 class DetailActivity : AppCompatActivity() {
@@ -22,25 +23,25 @@ class DetailActivity : AppCompatActivity() {
         // Mengatur agar Toolbar mentok ke atas dan tidak terpotong
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            binding.toolbarDetail.setPadding(0, systemBars.top, 0, 0)
+            binding.toolbar.setPadding(0, systemBars.top, 0, 0)
             v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
             insets
         }
 
         // Setup Toolbar dan fungsi tombol Back secara langsung
-        binding.toolbarDetail.title = "Detail Destinasi"
-        binding.toolbarDetail.setNavigationOnClickListener {
+        binding.toolbar.title = "Detail Destinasi"
+        binding.toolbar.setNavigationOnClickListener {
             finish()
         }
 
         // Menangkap data dari Intent
-        val nama = intent.getStringExtra("EXTRA_NAMA") ?: "Destinasi Wisata"
-        val imageResId = intent.getIntExtra("EXTRA_GAMBAR", 0)
+        val nama = intent.getStringExtra(Konstanta.EXTRA_NAMA) ?: "Destinasi Wisata"
+        val imageResId = intent.getIntExtra(Konstanta.EXTRA_GAMBAR, 0)
 
         // Memasang nama dan gambar ke komponen UI atas
-        binding.tvNamaDetail.text = nama
+        binding.tvNamaDestinasi.text = nama
         if (imageResId != 0) {
-            binding.imgDetail.setImageResource(imageResId)
+            binding.imgDestinasi.setImageResource(imageResId)
         }
 
         // Menghitung jumlah ulasan untuk ditampilkan di Badge Tab Ulasan

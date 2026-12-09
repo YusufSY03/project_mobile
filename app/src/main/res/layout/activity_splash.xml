@@ -6,10 +6,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/krem_latar"
-    tools:context=".splash.SplashScreenActivity">
+    tools:context=".splash.SplashActivity">
 
     <ImageView
-        android:id="@+id/ivLogo"
+        android:id="@+id/imgLogo"
         android:layout_width="160dp"
         android:layout_height="160dp"
         android:contentDescription="Logo Aplikasi"
@@ -21,17 +21,17 @@
         app:srcCompat="@drawable/img_logo" />
 
     <TextView
-        android:id="@+id/tvAppName"
+        android:id="@+id/tvNamaAplikasi"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:fontFamily="@font/merriweatherextrabold"
+        android:fontFamily="@font/merriweather_extrabold"
         android:text="@string/app_name"
         android:textColor="@color/teks_gelap"
         android:textSize="28sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
+        app:layout_constraintTop_toBottomOf="@+id/imgLogo" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

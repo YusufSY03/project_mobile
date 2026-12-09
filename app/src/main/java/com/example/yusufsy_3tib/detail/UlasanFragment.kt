@@ -9,24 +9,25 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.yusufsy_3tib.data.dummy.dataUlasanDestinasi
 import com.example.yusufsy_3tib.data.dummy.ulasanDefault
-import com.example.yusufsy_3tib.databinding.FragmentUlasanBinding
+import com.example.yusufsy_3tib.databinding.FragmentDetailUlasanBinding
+import com.example.yusufsy_3tib.util.Konstanta
 
 class UlasanFragment : Fragment() {
-    private var _binding: FragmentUlasanBinding? = null
+    private var _binding: FragmentDetailUlasanBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentUlasanBinding.inflate(inflater, container, false)
+        _binding = FragmentDetailUlasanBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val namaDestinasi = requireActivity().intent.getStringExtra("EXTRA_NAMA") ?: ""
+        val namaDestinasi = requireActivity().intent.getStringExtra(Konstanta.EXTRA_NAMA) ?: ""
         val daftarUlasan = dataUlasanDestinasi[namaDestinasi] ?: ulasanDefault
 
         val ulasanAdapter = UlasanAdapter(daftarUlasan) { selectedItem ->

@@ -16,7 +16,7 @@
     <string name="dialog_logout_msg">Apakah Anda yakin ingin melakukan Log Out?</string>
 
     <!-- Halaman Tutorial Onboarding -->
-    <string name="tutorial_desc_1">Ketuk salah satu daerah di Beranda untuk melihat destinasi viralnya.</string>
+    <string name="tutorial_desc_1">Ketuk salah satu daerah di Beranda untuk melihat destinasi wisatanya.</string>
     <string name="tutorial_desc_2">Ketuk destinasi untuk melihat foto dan deskripsi lengkapnya.</string>
     <string name="tutorial_desc_3">Lihat daftar destinasi pilihan di Wishlist, dan kelola akunmu di Profil.</string>
 

@@ -44,7 +44,7 @@ class CatatanFragment : Fragment() {
             )
         )
 
-        binding.fabAddCatatan.setOnClickListener {
+        binding.fabTambahCatatan.setOnClickListener {
             startActivity(Intent(requireContext(), CatatanFormActivity::class.java))
         }
     }

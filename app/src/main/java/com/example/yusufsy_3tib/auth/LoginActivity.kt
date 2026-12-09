@@ -3,12 +3,13 @@ package com.example.yusufsy_3tib.auth
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.yusufsy_3tib.databinding.ActivityLoginBinding
 import com.example.yusufsy_3tib.main.BaseActivity
+import com.example.yusufsy_3tib.util.Konstanta
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -27,23 +28,23 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnLogin.setOnClickListener {
-            val user = binding.edtUsername.text.toString().trim()
-            val pass = binding.edtPassword.text.toString()
+            val user = binding.etUsername.text.toString().trim()
+            val pass = binding.etPassword.text.toString()
 
             if (user.isNotEmpty() && user == pass) {
-                val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+                val sharedPref = getSharedPreferences(Konstanta.PREF_USER, MODE_PRIVATE)
 
-                // Simpan isLogin dan username ke SharedPreferences
+                // Simpan status login dan username ke SharedPreferences
                 val editor = sharedPref.edit()
-                editor.putBoolean("isLogin", true)
-                editor.putString("username", user)
+                editor.putBoolean(Konstanta.KEY_IS_LOGIN, true)
+                editor.putString(Konstanta.KEY_USERNAME, user)
                 editor.apply()
 
                 val intent = Intent(this, BaseActivity::class.java)
                 startActivity(intent)
                 finish()
             } else {
-                AlertDialog.Builder(this)
+                MaterialAlertDialogBuilder(this)
                     .setTitle("Login Gagal")
                     .setMessage("Silahkan coba lagi")
                     .setPositiveButton("OK") { dialog, _ ->

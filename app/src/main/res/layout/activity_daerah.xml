@@ -7,7 +7,7 @@
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbarDaerah"
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="?attr/actionBarSize"
@@ -17,7 +17,7 @@
         app:navigationIconTint="@color/white" />
 
     <ListView
-        android:id="@+id/listViewDaerah"
+        android:id="@+id/lvDestinasi"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 

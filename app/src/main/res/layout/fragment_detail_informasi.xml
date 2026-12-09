@@ -6,7 +6,7 @@
     android:padding="16dp">
 
     <TextView
-        android:id="@+id/tvDeskripsiFrag"
+        android:id="@+id/tvDeskripsi"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:lineSpacingExtra="4dp"

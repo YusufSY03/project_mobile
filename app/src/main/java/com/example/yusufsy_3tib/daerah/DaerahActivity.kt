@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.yusufsy_3tib.data.dummy.dataDaerah
 import com.example.yusufsy_3tib.databinding.ActivityDaerahBinding
+import com.example.yusufsy_3tib.util.Konstanta
 
 class DaerahActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDaerahBinding
@@ -19,17 +20,17 @@ class DaerahActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            binding.toolbarDaerah.setPadding(0, systemBars.top, 0, 0)
+            binding.toolbar.setPadding(0, systemBars.top, 0, 0)
             v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
             insets
         }
 
         // Ambil nama daerah dengan fallback default
-        val namaDaerah = intent.getStringExtra("NAMA_DAERAH") ?: "Daftar Destinasi"
+        val namaDaerah = intent.getStringExtra(Konstanta.EXTRA_NAMA_DAERAH) ?: "Daftar Destinasi"
 
         // Set judul Toolbar dan tombol navigasi kembali
-        binding.toolbarDaerah.title = namaDaerah
-        binding.toolbarDaerah.setNavigationOnClickListener {
+        binding.toolbar.title = namaDaerah
+        binding.toolbar.setNavigationOnClickListener {
             finish()
         }
 
@@ -37,6 +38,6 @@ class DaerahActivity : AppCompatActivity() {
         val destinasiDaerah = dataDaerah[namaDaerah] ?: emptyList()
 
         val adapter = DestinasiAdapter(this, destinasiDaerah)
-        binding.listViewDaerah.adapter = adapter
+        binding.lvDestinasi.adapter = adapter
     }
 }

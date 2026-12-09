@@ -15,7 +15,7 @@
         android:layout_height="120dp"
         android:layout_marginBottom="16dp"
         android:contentDescription="Logo Aplikasi"
-        app:layout_constraintBottom_toTopOf="@+id/tvTitle"
+        app:layout_constraintBottom_toTopOf="@+id/tvJudul"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -23,11 +23,11 @@
         app:srcCompat="@drawable/img_logo" />
 
     <TextView
-        android:id="@+id/tvTitle"
+        android:id="@+id/tvJudul"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
-        android:fontFamily="@font/merriweatherextrabold"
+        android:fontFamily="@font/merriweather_extrabold"
         android:text="Selamat Datang"
         android:textColor="@color/teks_gelap"
         android:textSize="32sp"
@@ -48,16 +48,16 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTitle">
+        app:layout_constraintTop_toBottomOf="@+id/tvJudul">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/layoutLoginInner"
+            android:id="@+id/layoutForm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="24dp">
 
             <EditText
-                android:id="@+id/edtUsername"
+                android:id="@+id/etUsername"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
@@ -68,13 +68,13 @@
                 android:padding="16dp"
                 android:textColor="@color/teks_gelap"
                 android:textColorHint="@color/teks_abu"
-                app:layout_constraintBottom_toTopOf="@+id/edtPassword"
+                app:layout_constraintBottom_toTopOf="@+id/etPassword"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <EditText
-                android:id="@+id/edtPassword"
+                android:id="@+id/etPassword"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
@@ -88,7 +88,7 @@
                 app:layout_constraintBottom_toTopOf="@+id/btnLogin"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/edtUsername" />
+                app:layout_constraintTop_toBottomOf="@+id/etUsername" />
 
             <Button
                 android:id="@+id/btnLogin"
@@ -102,7 +102,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/edtPassword" />
+                app:layout_constraintTop_toBottomOf="@+id/etPassword" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>

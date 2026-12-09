@@ -11,15 +11,16 @@ import androidx.lifecycle.lifecycleScope
 import com.example.yusufsy_3tib.R
 import com.example.yusufsy_3tib.auth.LoginActivity
 import com.example.yusufsy_3tib.main.BaseActivity
-import com.example.yusufsy_3tib.onboarding.TutorialActivity
+import com.example.yusufsy_3tib.onboarding.OnboardingActivity
+import com.example.yusufsy_3tib.util.Konstanta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class SplashScreenActivity : AppCompatActivity() {
+class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_splash_screen)
+        setContentView(R.layout.activity_splash)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -32,28 +33,28 @@ class SplashScreenActivity : AppCompatActivity() {
             delay(2000) // Tahan layar splash 2 detik
 
             // 1. Cek status login dari SharedPreferences user_pref
-            val userPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-            val isLogin = userPref.getBoolean("isLogin", false)
+            val userPref = getSharedPreferences(Konstanta.PREF_USER, Context.MODE_PRIVATE)
+            val isLogin = userPref.getBoolean(Konstanta.KEY_IS_LOGIN, false)
 
             // 2. Cek status tutorial dari SharedPreferences app_pref
-            val appPref = getSharedPreferences("app_pref", Context.MODE_PRIVATE)
-            val tutorialSeen = appPref.getBoolean("tutorial_seen", false)
+            val appPref = getSharedPreferences(Konstanta.PREF_APP, Context.MODE_PRIVATE)
+            val tutorialSeen = appPref.getBoolean(Konstanta.KEY_TUTORIAL_SEEN, false)
 
             // 3. Tentukan halaman tujuan berdasarkan kondisi
             val intent = when {
                 isLogin -> {
                     // Jika sudah login, langsung ke halaman utama BaseActivity
-                    Intent(this@SplashScreenActivity, BaseActivity::class.java)
+                    Intent(this@SplashActivity, BaseActivity::class.java)
                 }
                 !tutorialSeen -> {
-                    // Jika belum login dan belum pernah lihat tutorial, buka TutorialActivity dari awal
-                    Intent(this@SplashScreenActivity, TutorialActivity::class.java).apply {
-                        putExtra("DARI_AWAL", true)
+                    // Jika belum login dan belum pernah lihat tutorial, buka OnboardingActivity dari awal
+                    Intent(this@SplashActivity, OnboardingActivity::class.java).apply {
+                        putExtra(Konstanta.EXTRA_DARI_AWAL, true)
                     }
                 }
                 else -> {
                     // Jika sudah pernah melihat tutorial tapi belum login, langsung ke LoginActivity
-                    Intent(this@SplashScreenActivity, LoginActivity::class.java)
+                    Intent(this@SplashActivity, LoginActivity::class.java)
                 }
             }
 
