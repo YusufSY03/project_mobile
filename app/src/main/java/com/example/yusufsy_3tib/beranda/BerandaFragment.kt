@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.yusufsy_3tib.daerah.DaerahActivity
 import com.example.yusufsy_3tib.databinding.FragmentBerandaBinding
+import com.example.yusufsy_3tib.terdekat.TerdekatActivity
 import com.example.yusufsy_3tib.util.Konstanta
 
 class BerandaFragment : Fragment() {
@@ -55,6 +56,10 @@ class BerandaFragment : Fragment() {
             val intent = Intent(requireContext(), DaerahActivity::class.java)
             intent.putExtra(Konstanta.EXTRA_NAMA_DAERAH, "Kab. Pesisir Selatan")
             startActivity(intent)
+        }
+
+        binding.cardTerdekat.setOnClickListener {
+            startActivity(Intent(requireContext(), TerdekatActivity::class.java))
         }
     }
 

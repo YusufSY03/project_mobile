@@ -23,4 +23,13 @@
     <!-- Catatan Perjalanan -->
     <string name="hint_destinasi_catatan">Destinasi (mis. Jam Gadang)</string>
     <string name="dialog_hapus_pesan">Yakin ingin menghapus catatan ini?</string>
+
+    <!-- Wishlist -->
+    <string name="wishlist_kosong">Belum ada bookmark. Ketuk ikon bookmark di halaman detail destinasi.</string>
+    <string name="wishlist_kategori_kosong">Tidak ada destinasi di kategori ini.</string>
+
+    <!-- Destinasi Terdekat -->
+    <string name="terdekat_deskripsi">Urutkan destinasi dari lokasimu sekarang</string>
+    <string name="terdekat_izin_ditolak">Izin lokasi dibutuhkan untuk mencari destinasi terdekat.</string>
+    <string name="terdekat_lokasi_gagal">Lokasi tidak ditemukan. Pastikan GPS di HP sudah aktif.</string>
 </resources>
