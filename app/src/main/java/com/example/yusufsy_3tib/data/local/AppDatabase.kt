@@ -23,7 +23,7 @@ import com.example.yusufsy_3tib.data.local.entity.FotoEntity
         DestinasiEntity::class,
         FotoEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -97,13 +97,20 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Migrasi 4 ke 5: catatan boleh punya foto (lokasi file di penyimpanan aplikasi)
+        private val MIGRASI_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `catatan_perjalanan` ADD COLUMN `fotoPath` TEXT")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "jelajah_ranah_db"
-                ).addMigrations(MIGRASI_1_2, MIGRASI_2_3, MIGRASI_3_4).build().also { INSTANCE = it }
+                ).addMigrations(MIGRASI_1_2, MIGRASI_2_3, MIGRASI_3_4, MIGRASI_4_5).build().also { INSTANCE = it }
             }
     }
 }

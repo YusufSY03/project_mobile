@@ -53,6 +53,9 @@
         <activity
             android:name=".terdekat.TerdekatActivity"
             android:exported="false" />
+        <activity
+            android:name=".profil.KreditFotoActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

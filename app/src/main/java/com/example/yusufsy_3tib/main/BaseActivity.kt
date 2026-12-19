@@ -9,6 +9,7 @@ import com.example.yusufsy_3tib.R
 import com.example.yusufsy_3tib.beranda.BerandaFragment
 import com.example.yusufsy_3tib.catatan.CatatanFragment
 import com.example.yusufsy_3tib.databinding.ActivityBaseBinding
+import com.example.yusufsy_3tib.jelajah.JelajahFragment
 import com.example.yusufsy_3tib.profil.ProfilFragment
 import com.example.yusufsy_3tib.wishlist.WishlistFragment
 
@@ -34,6 +35,7 @@ class BaseActivity : AppCompatActivity() {
         binding.bottomNavView.setOnItemSelectedListener { item ->
             val fragment = when (item.itemId) {
                 R.id.nav_beranda -> BerandaFragment()
+                R.id.nav_jelajah -> JelajahFragment()
                 R.id.nav_wishlist -> WishlistFragment()
                 R.id.nav_catatan -> CatatanFragment()
                 R.id.nav_profil -> ProfilFragment()

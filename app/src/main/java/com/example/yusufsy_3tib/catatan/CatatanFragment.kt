@@ -7,12 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.yusufsy_3tib.data.local.AppDatabase
 import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.databinding.FragmentCatatanBinding
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 class CatatanFragment : Fragment() {
     private var _binding: FragmentCatatanBinding? = null
@@ -38,11 +40,6 @@ class CatatanFragment : Fragment() {
 
         binding.rvCatatan.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCatatan.adapter = adapter
-        binding.rvCatatan.addItemDecoration(
-            DividerItemDecoration(
-                requireContext(), DividerItemDecoration.VERTICAL
-            )
-        )
 
         binding.fabTambahCatatan.setOnClickListener {
             startActivity(Intent(requireContext(), CatatanFormActivity::class.java))
@@ -60,12 +57,17 @@ class CatatanFragment : Fragment() {
             daftarCatatan.clear()
             daftarCatatan.addAll(result)
             adapter.notifyDataSetChanged()
+            binding.layoutKosong.visibility = if (result.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 
     private fun deleteCatatan(catatan: CatatanEntity) {
         viewLifecycleOwner.lifecycleScope.launch {
             db.catatanDao().delete(catatan)
+            // Hapus juga file foto yang ikut tersimpan
+            catatan.fotoPath?.let { path ->
+                withContext(Dispatchers.IO) { File(path).delete() }
+            }
             fetchCatatan()
         }
     }

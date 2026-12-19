@@ -61,4 +61,21 @@
     <string name="ulasan_kirim_gagal">Ulasan gagal dikirim. Silakan coba lagi.</string>
     <string name="ulasan_masuk_ulang">Silakan keluar lalu masuk lagi untuk menulis ulasan.</string>
     <string name="dialog_hapus_ulasan">Yakin ingin menghapus ulasan ini?</string>
+    <!-- Jelajah -->
+    <string name="jelajah_hint">Cari destinasi atau lokasi</string>
+    <string name="jelajah_hasil">%1$d destinasi ditemukan</string>
+    <string name="jelajah_kosong">Tidak ada destinasi yang cocok. Coba kata kunci lain.</string>
+    <!-- Catatan -->
+    <string name="catatan_kosong">Belum ada catatan. Ketuk tombol tambah untuk mulai menulis.</string>
+    <string name="catatan_foto_gagal">Foto gagal disimpan. Silakan coba lagi.</string>
+
+    <!-- Profil -->
+    <string name="menu_kredit_desc">Fotografer dan lisensi foto</string>
+    <string name="tentang_pesan">Versi %1$s\nKelompok 18: Yusuf Syamputra dan Robby Kurnia Rangkuti\nPoliteknik Caltex Riau</string>
+
+    <!-- Kredit Foto -->
+    <string name="kredit_catatan">Foto dimuat dari sumber di internet. Hak cipta tetap milik pemilik foto masing-masing.</string>
+    <string name="kredit_foto_ke">Foto %1$d</string>
+    <string name="kredit_info">Fotografer: %1$s · Lisensi: %2$s</string>
+    <string name="kredit_buka_sumber">Ketuk untuk membuka sumber</string>
 </resources>

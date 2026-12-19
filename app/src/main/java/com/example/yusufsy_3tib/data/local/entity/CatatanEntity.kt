@@ -10,5 +10,6 @@ data class CatatanEntity(
     val judul: String,
     val destinasi: String,
     val isiCatatan: String,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val fotoPath: String? = null
 )
