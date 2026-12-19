@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.yusufsy_3tib.R
+import com.example.yusufsy_3tib.admin.AdminActivity
 import com.example.yusufsy_3tib.auth.LoginActivity
 import com.example.yusufsy_3tib.databinding.FragmentProfilBinding
 import com.example.yusufsy_3tib.databinding.ItemMenuProfilBinding
@@ -45,6 +46,11 @@ class ProfilFragment : Fragment() {
         )
 
         // Menu
+        if (admin) {
+            tambahBaris(R.drawable.ic_edit, "Kelola Data", getString(R.string.menu_kelola_desc)) {
+                startActivity(Intent(context, AdminActivity::class.java))
+            }
+        }
         tambahBaris(R.drawable.ic_bantuan, "Pusat Bantuan", getString(R.string.menu_bantuan_desc)) {
             val intent = Intent(context, OnboardingActivity::class.java)
             intent.putExtra(Konstanta.EXTRA_DARI_AWAL, false)

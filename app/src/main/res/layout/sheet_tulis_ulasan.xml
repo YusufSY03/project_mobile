@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        style="@style/Teks.Judul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tulis Ulasan" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imgBintang1"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Bintang 1"
+            android:padding="6dp"
+            android:src="@drawable/ic_bintang" />
+
+        <ImageView
+            android:id="@+id/imgBintang2"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Bintang 2"
+            android:padding="6dp"
+            android:src="@drawable/ic_bintang" />
+
+        <ImageView
+            android:id="@+id/imgBintang3"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Bintang 3"
+            android:padding="6dp"
+            android:src="@drawable/ic_bintang" />
+
+        <ImageView
+            android:id="@+id/imgBintang4"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Bintang 4"
+            android:padding="6dp"
+            android:src="@drawable/ic_bintang" />
+
+        <ImageView
+            android:id="@+id/imgBintang5"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Bintang 5"
+            android:padding="6dp"
+            android:src="@drawable/ic_bintang" />
+    </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilKomentar"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="Komentar"
+        app:counterEnabled="true"
+        app:counterMaxLength="300">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etKomentar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="300"
+            android:minLines="3" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnKirim"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Kirim" />
+</LinearLayout>

@@ -78,4 +78,13 @@
     <string name="kredit_foto_ke">Foto %1$d</string>
     <string name="kredit_info">Fotografer: %1$s · Lisensi: %2$s</string>
     <string name="kredit_buka_sumber">Ketuk untuk membuka sumber</string>
+    <!-- Admin -->
+    <string name="menu_kelola_desc">Tambah, ubah, atau hapus destinasi</string>
+    <string name="admin_bukan_admin">Halaman ini khusus admin.</string>
+    <string name="admin_kosong">Belum ada destinasi. Ketuk tombol tambah.</string>
+    <string name="admin_simpan_gagal">Perubahan gagal dikirim ke server. Periksa koneksi lalu coba lagi.</string>
+    <string name="admin_hapus_pesan">Destinasi beserta foto dan ulasannya akan dihapus permanen. Lanjutkan?</string>
+    <string name="admin_slug_ada">Destinasi dengan nama ini sudah ada.</string>
+    <string name="admin_koordinat_salah">Isi latitude dan longitude dengan angka.</string>
+    <string name="admin_pilih_daerah">Pilih daerah dulu.</string>
 </resources>
