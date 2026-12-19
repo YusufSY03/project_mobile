@@ -55,7 +55,7 @@ class UlasanFragment : Fragment() {
         binding.rvUlasan.layoutManager = LinearLayoutManager(requireContext())
         binding.rvUlasan.adapter = adapter
 
-        binding.fabTulisUlasan.setOnClickListener { bukaFormUlasan() }
+        (activity as? DetailActivity)?.tombolTulisUlasan()?.setOnClickListener { bukaFormUlasan() }
         binding.btnCobaLagiUlasan.setOnClickListener { muat() }
         muat()
     }

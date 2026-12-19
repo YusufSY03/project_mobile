@@ -18,6 +18,7 @@ import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.ActivityDetailBinding
 import com.example.yusufsy_3tib.util.KategoriUtil
 import com.example.yusufsy_3tib.util.Konstanta
+import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.launch
 
@@ -56,6 +57,13 @@ class DetailActivity : AppCompatActivity() {
         TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             tab.text = if (position == 0) "Informasi" else "Ulasan"
         }.attach()
+
+        // Tombol Tulis Ulasan hanya tampil di tab Ulasan
+        binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                binding.fabTulisUlasan.visibility = if (position == 1) View.VISIBLE else View.GONE
+            }
+        })
 
         binding.btnBookmark.setOnClickListener { ubahBookmark() }
 
@@ -115,6 +123,8 @@ class DetailActivity : AppCompatActivity() {
             ContextCompat.getColor(this, if (sudahBookmark) R.color.terakota else R.color.teks_abu)
         )
     }
+
+    fun tombolTulisUlasan() = binding.fabTulisUlasan
 
     // Dipanggil UlasanFragment setelah daftar ulasan dimuat
     fun perbaruiBadgeUlasan(jumlah: Int) {
