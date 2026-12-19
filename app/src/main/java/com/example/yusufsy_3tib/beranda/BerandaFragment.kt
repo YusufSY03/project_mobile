@@ -1,6 +1,5 @@
 package com.example.yusufsy_3tib.beranda
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,6 +10,7 @@ import com.example.yusufsy_3tib.daerah.DaerahActivity
 import com.example.yusufsy_3tib.databinding.FragmentBerandaBinding
 import com.example.yusufsy_3tib.terdekat.TerdekatActivity
 import com.example.yusufsy_3tib.util.Konstanta
+import com.example.yusufsy_3tib.util.Sesi
 
 class BerandaFragment : Fragment() {
     private var _binding: FragmentBerandaBinding? = null
@@ -28,10 +28,7 @@ class BerandaFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         // Menampilkan sapaan user dari SharedPreferences
-        val defaultUser = "Pengguna"
-        val sharedPref = requireContext().getSharedPreferences(Konstanta.PREF_USER, Context.MODE_PRIVATE)
-        val username = sharedPref.getString(Konstanta.KEY_USERNAME, defaultUser) ?: defaultUser
-        binding.tvSapaan.text = "Halo, $username!"
+        binding.tvSapaan.text = "Halo, ${Sesi.namaTampilan(requireContext())}!"
 
         // Navigasi klik kartu daerah ke DaerahActivity
         binding.cardBukittinggi.setOnClickListener {

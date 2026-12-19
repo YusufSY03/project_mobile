@@ -1,6 +1,5 @@
 package com.example.yusufsy_3tib.profil
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -14,6 +13,7 @@ import com.example.yusufsy_3tib.auth.LoginActivity
 import com.example.yusufsy_3tib.databinding.FragmentProfilBinding
 import com.example.yusufsy_3tib.onboarding.OnboardingActivity
 import com.example.yusufsy_3tib.util.Konstanta
+import com.example.yusufsy_3tib.util.Sesi
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProfilFragment : Fragment() {
@@ -76,13 +76,12 @@ class ProfilFragment : Fragment() {
 
         // Logika Tombol Log Out
         binding.btnLogout.setOnClickListener {
-            val sharedPref = requireContext().getSharedPreferences(Konstanta.PREF_USER, Context.MODE_PRIVATE)
 
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Konfirmasi Log Out")
                 .setMessage(R.string.dialog_logout_msg)
                 .setPositiveButton("Ya") { dialog, _ ->
-                    sharedPref.edit().clear().apply()
+                    Sesi.keluar(requireContext())
                     dialog.dismiss()
 
                     val intent = Intent(requireContext(), LoginActivity::class.java)

@@ -6,13 +6,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.yusufsy_3tib.R
+import com.example.yusufsy_3tib.data.repo.AuthRepository
+import com.example.yusufsy_3tib.data.repo.HasilAuth
 import com.example.yusufsy_3tib.databinding.ActivityLoginBinding
 import com.example.yusufsy_3tib.main.BaseActivity
-import com.example.yusufsy_3tib.util.Konstanta
+import com.example.yusufsy_3tib.util.Sesi
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
+    private val auth = AuthRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,31 +33,65 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
 
-        binding.btnLogin.setOnClickListener {
-            val user = binding.etUsername.text.toString().trim()
-            val pass = binding.etPassword.text.toString()
 
-            if (user.isNotEmpty() && user == pass) {
-                val sharedPref = getSharedPreferences(Konstanta.PREF_USER, MODE_PRIVATE)
+        binding.btnLogin.setOnClickListener { prosesLogin() }
+        binding.tvKeDaftar.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+    }
 
-                // Simpan status login dan username ke SharedPreferences
-                val editor = sharedPref.edit()
-                editor.putBoolean(Konstanta.KEY_IS_LOGIN, true)
-                editor.putString(Konstanta.KEY_USERNAME, user)
-                editor.apply()
+    private fun prosesLogin() {
+        val username = binding.etUsername.text.toString().trim().lowercase()
+        val password = binding.etPassword.text.toString()
 
-                val intent = Intent(this, BaseActivity::class.java)
-                startActivity(intent)
-                finish()
-            } else {
-                MaterialAlertDialogBuilder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage("Silahkan coba lagi")
-                    .setPositiveButton("OK") { dialog, _ ->
-                        dialog.dismiss()
-                    }
-                    .show()
+        binding.tilUsername.error = null
+        binding.tilPassword.error = null
+        if (username.isEmpty()) {
+            binding.tilUsername.error = getString(R.string.error_wajib_isi)
+            return
+        }
+        if (password.isEmpty()) {
+            binding.tilPassword.error = getString(R.string.error_wajib_isi)
+            return
+        }
+
+        aturMemuat(true)
+        lifecycleScope.launch {
+            when (val hasil = auth.login(username, password)) {
+                is HasilAuth.Sukses -> {
+                    Sesi.simpan(this@LoginActivity, hasil.pengguna)
+                    val intent = Intent(this@LoginActivity, BaseActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                    finish()
+                }
+                HasilAuth.GagalKredensial -> {
+                    aturMemuat(false)
+                    tampilkanDialog(getString(R.string.login_gagal_pesan))
+                }
+                HasilAuth.GagalJaringan -> {
+                    aturMemuat(false)
+                    tampilkanDialog(getString(R.string.error_jaringan))
+                }
+                is HasilAuth.GagalServer -> {
+                    aturMemuat(false)
+                    tampilkanDialog(getString(R.string.error_server, hasil.kode))
+                }
+                else -> aturMemuat(false)
             }
         }
+    }
+
+    private fun aturMemuat(memuat: Boolean) {
+        binding.btnLogin.isEnabled = !memuat
+        binding.pbLogin.visibility = if (memuat) android.view.View.VISIBLE else android.view.View.GONE
+    }
+
+    private fun tampilkanDialog(pesan: String) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Login Gagal")
+            .setMessage(pesan)
+            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            .show()
     }
 }

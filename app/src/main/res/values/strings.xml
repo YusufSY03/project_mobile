@@ -32,4 +32,17 @@
     <string name="terdekat_deskripsi">Urutkan destinasi dari lokasimu sekarang</string>
     <string name="terdekat_izin_ditolak">Izin lokasi dibutuhkan untuk mencari destinasi terdekat.</string>
     <string name="terdekat_lokasi_gagal">Lokasi tidak ditemukan. Pastikan GPS di HP sudah aktif.</string>
+    <!-- Login dan Register -->
+    <string name="login_subjudul">Masuk untuk mulai menjelajah</string>
+    <string name="login_ke_daftar">Belum punya akun? Daftar</string>
+    <string name="register_subjudul">Buat akun untuk menyimpan wishlist dan ulasan</string>
+    <string name="register_ke_login">Sudah punya akun? Masuk</string>
+    <string name="error_wajib_isi">Kolom ini wajib diisi</string>
+    <string name="error_username_format">Username 4 sampai 20 karakter: huruf kecil, angka, atau garis bawah</string>
+    <string name="error_username_ada">Username sudah dipakai, coba yang lain</string>
+    <string name="error_password_pendek">Password minimal 6 karakter</string>
+    <string name="error_konfirmasi">Konfirmasi password tidak sama</string>
+    <string name="login_gagal_pesan">Username atau password salah. Silakan coba lagi.</string>
+    <string name="error_jaringan">Tidak ada koneksi internet. Silakan coba lagi.</string>
+    <string name="error_server">Server sedang bermasalah (kode %1$d). Silakan coba lagi nanti.</string>
 </resources>
