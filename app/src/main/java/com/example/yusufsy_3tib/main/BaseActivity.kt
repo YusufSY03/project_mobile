@@ -26,34 +26,32 @@ class BaseActivity : AppCompatActivity() {
             insets
         }
 
-        // Fragment default saat pertama kali dibuka
-        replaceFragment(BerandaFragment())
+        // Fragment awal hanya dipasang saat pertama kali dibuka (bukan saat layar diputar)
+        if (savedInstanceState == null) {
+            tampilkan(BerandaFragment())
+        }
 
-        // Logika perpindahan tab menggunakan fragment proyekmu
-        binding.bottomNavView.setOnItemSelectedListener {
-            when (it.itemId) {
-                R.id.nav_beranda -> {
-                    replaceFragment(BerandaFragment())
-                    true
-                }
-                R.id.nav_wishlist -> {
-                    replaceFragment(WishlistFragment())
-                    true
-                }
-                R.id.nav_profil -> {
-                    replaceFragment(ProfilFragment())
-                    true
-                }
-                R.id.nav_catatan -> {
-                    replaceFragment(CatatanFragment())
-                    true
-                }
-                else -> false
+        binding.bottomNavView.setOnItemSelectedListener { item ->
+            val fragment = when (item.itemId) {
+                R.id.nav_beranda -> BerandaFragment()
+                R.id.nav_wishlist -> WishlistFragment()
+                R.id.nav_catatan -> CatatanFragment()
+                R.id.nav_profil -> ProfilFragment()
+                else -> null
+            }
+            if (fragment != null) {
+                tampilkan(fragment)
+                true
+            } else {
+                false
             }
         }
+
+        // Menekan tab yang sedang aktif tidak memuat ulang halaman
+        binding.bottomNavView.setOnItemReselectedListener { }
     }
 
-    private fun replaceFragment(fragment: Fragment) {
+    private fun tampilkan(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainer.id, fragment)
             .commit()

@@ -1,4 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
     <style name="Base.Theme.YusufSy_3TIB" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/hijau_utama</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -6,13 +7,51 @@
         <item name="colorOnPrimaryContainer">@color/hijau_gelap</item>
         <item name="colorSecondary">@color/terakota</item>
         <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/hijau_muda</item>
+        <item name="colorOnSecondaryContainer">@color/hijau_gelap</item>
         <item name="colorTertiary">@color/emas</item>
+        <item name="colorError">@color/terakota</item>
+        <item name="colorOnError">@color/white</item>
         <item name="android:colorBackground">@color/krem_latar</item>
         <item name="colorSurface">@color/white</item>
         <item name="colorOnSurface">@color/teks_gelap</item>
         <item name="colorOnSurfaceVariant">@color/teks_abu</item>
         <item name="colorOutline">@color/abu_garis</item>
+
+        <!-- Font seluruh aplikasi -->
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
     </style>
 
     <style name="Theme.YusufSy_3TIB" parent="Base.Theme.YusufSy_3TIB" />
+
+    <!-- Gaya teks sederhana -->
+    <style name="Teks.Judul" parent="">
+        <item name="android:textColor">@color/teks_gelap</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Teks.Subjudul" parent="">
+        <item name="android:textColor">@color/teks_gelap</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Teks.Isi" parent="">
+        <item name="android:textColor">@color/teks_abu</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="Teks.Keterangan" parent="">
+        <item name="android:textColor">@color/teks_abu</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Foto dengan sudut membulat 12dp (dipakai ShapeableImageView) -->
+    <style name="Bentuk.Foto12" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>

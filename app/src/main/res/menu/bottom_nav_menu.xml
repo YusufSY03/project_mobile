@@ -2,18 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_beranda"
-        android:icon="@android:drawable/ic_menu_compass"
+        android:icon="@drawable/ic_beranda"
         android:title="Beranda" />
     <item
         android:id="@+id/nav_wishlist"
-        android:icon="@android:drawable/ic_menu_mapmode"
+        android:icon="@drawable/ic_bookmark"
         android:title="Wishlist" />
     <item
         android:id="@+id/nav_catatan"
-        android:icon="@android:drawable/ic_menu_edit"
+        android:icon="@drawable/ic_catatan"
         android:title="Catatan" />
     <item
         android:id="@+id/nav_profil"
-        android:icon="@android:drawable/ic_menu_info_details"
+        android:icon="@drawable/ic_profil"
         android:title="Profil" />
 </menu>
