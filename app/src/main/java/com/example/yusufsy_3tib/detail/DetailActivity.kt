@@ -1,24 +1,31 @@
 package com.example.yusufsy_3tib.detail
 
+import android.content.res.ColorStateList
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.yusufsy_3tib.R
-import com.example.yusufsy_3tib.data.dummy.dataUlasanDestinasi
-import com.example.yusufsy_3tib.data.dummy.ulasanDefault
 import com.example.yusufsy_3tib.data.local.AppDatabase
 import com.example.yusufsy_3tib.data.local.entity.BookmarkEntity
+import com.example.yusufsy_3tib.data.model.Destinasi
+import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.ActivityDetailBinding
+import com.example.yusufsy_3tib.util.KategoriUtil
 import com.example.yusufsy_3tib.util.Konstanta
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.launch
 
 class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
+    private lateinit var db: AppDatabase
+    private var slug = ""
+    private var sudahBookmark = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,7 +33,6 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Mengatur agar Toolbar mentok ke atas dan tidak terpotong
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             binding.toolbar.setPadding(0, systemBars.top, 0, 0)
@@ -34,81 +40,87 @@ class DetailActivity : AppCompatActivity() {
             insets
         }
 
-        // Setup Toolbar dan fungsi tombol Back secara langsung
         binding.toolbar.title = "Detail Destinasi"
-        binding.toolbar.setNavigationOnClickListener {
+        binding.toolbar.setNavigationOnClickListener { finish() }
+
+        val slugDiterima = intent.getStringExtra(Konstanta.EXTRA_SLUG)
+        if (slugDiterima == null) {
             finish()
+            return
         }
+        slug = slugDiterima
+        db = AppDatabase.getInstance(this)
 
-        // Menangkap data dari Intent
-        val nama = intent.getStringExtra(Konstanta.EXTRA_NAMA) ?: "Destinasi Wisata"
-        val imageResId = intent.getIntExtra(Konstanta.EXTRA_GAMBAR, 0)
+        // Dua tab: Informasi dan Ulasan
+        binding.viewPager.adapter = DetailTabsAdapter(this)
+        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
+            tab.text = if (position == 0) "Informasi" else "Ulasan"
+        }.attach()
 
-        // Memasang nama dan gambar ke komponen UI atas
-        binding.tvNamaDestinasi.text = nama
-        if (imageResId != 0) {
-            binding.imgDestinasi.setImageResource(imageResId)
-        }
-
-        // Tombol bookmark di Toolbar (disimpan ke Room berdasarkan nama destinasi)
-        binding.toolbar.inflateMenu(R.menu.menu_detail)
-        val itemBookmark = binding.toolbar.menu.findItem(R.id.action_bookmark)
-        val db = AppDatabase.getInstance(this)
-        var sudahBookmark = false
-
-        fun aturIkonBookmark() {
-            itemBookmark.setIcon(
-                if (sudahBookmark) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
-            )
-        }
+        binding.btnBookmark.setOnClickListener { ubahBookmark() }
 
         lifecycleScope.launch {
-            sudahBookmark = db.bookmarkDao().hitung(nama) > 0
+            val destinasi = WisataRepository(applicationContext).cariDestinasi(slug)
+            if (destinasi == null) {
+                finish()
+                return@launch
+            }
+            tampilkan(destinasi)
+            sudahBookmark = db.bookmarkDao().hitung(slug) > 0
             aturIkonBookmark()
         }
+    }
 
-        binding.toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_bookmark) {
-                lifecycleScope.launch {
-                    if (sudahBookmark) {
-                        db.bookmarkDao().hapusByNama(nama)
-                        Toast.makeText(this@DetailActivity, "Dihapus dari Wishlist", Toast.LENGTH_SHORT).show()
-                    } else {
-                        db.bookmarkDao().insert(BookmarkEntity(namaDestinasi = nama))
-                        Toast.makeText(this@DetailActivity, "Ditambahkan ke Wishlist", Toast.LENGTH_SHORT).show()
-                    }
-                    sudahBookmark = !sudahBookmark
-                    aturIkonBookmark()
-                }
-                true
-            } else {
-                false
-            }
+    private fun tampilkan(destinasi: Destinasi) {
+        binding.tvNamaDestinasi.text = destinasi.nama
+        binding.tvDaerah.text = destinasi.namaDaerah
+        binding.tvKategori.text = destinasi.kategori
+        binding.tvKategori.backgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(this, KategoriUtil.warnaLatar(destinasi.kategori))
+        )
+        binding.tvKategori.setTextColor(
+            ContextCompat.getColor(this, KategoriUtil.warnaTeks(destinasi.kategori))
+        )
+
+        // Bila belum ada foto, tetap tampil satu kotak abu
+        val fotoTampil = destinasi.foto.ifEmpty { listOf("") }
+        binding.vpFoto.adapter = FotoDetailAdapter(fotoTampil)
+        if (fotoTampil.size > 1) {
+            binding.dotsFoto.attachTo(binding.vpFoto)
+        } else {
+            binding.dotsFoto.visibility = View.GONE
         }
+    }
 
-        // Menghitung jumlah ulasan untuk ditampilkan di Badge Tab Ulasan
-        val jumlahUlasan = (dataUlasanDestinasi[nama] ?: ulasanDefault).size
-
-        // 1. Inisialisasi adapter Tab (Pertemuan 10)
-        val tabsAdapter = DetailTabsAdapter(this)
-
-        // 2. Pasang adapter ke ViewPager2
-        binding.viewPager.adapter = tabsAdapter
-
-        // 3. Hubungkan TabLayout dan ViewPager2 dengan TabLayoutMediator
-        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
-            when (position) {
-                0 -> {
-                    tab.text = "Informasi"
-                }
-                1 -> {
-                    tab.text = "Ulasan"
-                    // Menambahkan badge angka sesuai jumlah ulasan (Tahap 2.1 Modul)
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = true
-                    badge.number = jumlahUlasan
-                }
+    private fun ubahBookmark() {
+        lifecycleScope.launch {
+            if (sudahBookmark) {
+                db.bookmarkDao().hapusBySlug(slug)
+                Toast.makeText(this@DetailActivity, "Dihapus dari Wishlist", Toast.LENGTH_SHORT).show()
+            } else {
+                db.bookmarkDao().insert(BookmarkEntity(slug = slug))
+                Toast.makeText(this@DetailActivity, "Ditambahkan ke Wishlist", Toast.LENGTH_SHORT).show()
             }
-        }.attach()
+            sudahBookmark = !sudahBookmark
+            aturIkonBookmark()
+        }
+    }
+
+    // Tersimpan: ikon terisi berwarna terakota. Belum: ikon garis berwarna abu.
+    private fun aturIkonBookmark() {
+        binding.imgBookmark.setImageResource(
+            if (sudahBookmark) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
+        )
+        binding.imgBookmark.imageTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(this, if (sudahBookmark) R.color.terakota else R.color.teks_abu)
+        )
+    }
+
+    // Dipanggil UlasanFragment setelah daftar ulasan dimuat
+    fun perbaruiBadgeUlasan(jumlah: Int) {
+        val tab = binding.tabLayout.getTabAt(1) ?: return
+        val badge = tab.orCreateBadge
+        badge.isVisible = jumlah > 0
+        badge.number = jumlah
     }
 }

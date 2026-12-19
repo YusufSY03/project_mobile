@@ -21,26 +21,29 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="4dp"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
         android:paddingEnd="8dp"
         android:paddingBottom="4dp">
 
         <TextView
             android:id="@+id/tvCatatanJarak"
+            style="@style/Teks.Keterangan"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Jarak garis lurus"
-            android:textColor="@color/teks_abu"
-            android:textSize="13sp" />
+            android:text="@string/terdekat_catatan" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSegarkan"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Segarkan" />
+            android:text="Segarkan"
+            android:textColor="@color/hijau_utama"
+            app:icon="@drawable/ic_segarkan"
+            app:iconTint="@color/hijau_utama"
+            app:rippleColor="@color/hijau_ripple" />
     </LinearLayout>
 
     <FrameLayout
@@ -53,7 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingBottom="12dp"
+            android:padding="10dp"
             android:visibility="gone" />
 
         <LinearLayout
@@ -64,23 +67,33 @@
             android:orientation="vertical"
             android:padding="32dp">
 
-            <ProgressBar
+            <ImageView
+                android:id="@+id/imgStatus"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="Status Lokasi"
+                android:src="@drawable/ic_lokasi_mati"
+                android:visibility="gone"
+                app:tint="@color/abu_nonaktif" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/progressBar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:indeterminate="true" />
+                android:indeterminate="true"
+                app:indicatorColor="@color/hijau_utama" />
 
             <TextView
                 android:id="@+id/tvStatus"
-                android:layout_width="wrap_content"
+                style="@style/Teks.Isi"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center"
-                android:textColor="@color/teks_gelap"
-                android:textSize="16sp" />
+                android:layout_marginTop="12dp"
+                android:gravity="center" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAksi"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"

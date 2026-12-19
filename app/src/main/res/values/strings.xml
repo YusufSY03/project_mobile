@@ -5,8 +5,6 @@
 
     <!-- Halaman Beranda -->
     <string name="subtitle_pilih_daerah">Temukan destinasi wisata di Sumatera Barat</string>
-    <string name="daerah_lima_puluh_kota">Kab. Lima Puluh Kota</string>
-    <string name="card_dummy_padang">Kota Padang (Segera Hadir)</string>
 
     <!-- Menu SimpleAdapter ProfilFragment -->
     <string name="menu_bantuan_desc">Panduan dan solusi masalah</string>
@@ -45,4 +43,22 @@
     <string name="login_gagal_pesan">Username atau password salah. Silakan coba lagi.</string>
     <string name="error_jaringan">Tidak ada koneksi internet. Silakan coba lagi.</string>
     <string name="error_server">Server sedang bermasalah (kode %1$d). Silakan coba lagi nanti.</string>
+    <!-- Beranda dan Daerah -->
+    <string name="beranda_subsalam">Mau jelajah ke mana hari ini?</string>
+    <string name="beranda_gagal">Data belum bisa dimuat. Periksa koneksi internet, lalu coba lagi.</string>
+    <string name="jumlah_destinasi">%1$d destinasi</string>
+    <string name="daerah_kategori_kosong">Belum ada destinasi di kategori ini.</string>
+    <!-- Destinasi Terdekat -->
+    <string name="terdekat_catatan">Jarak garis lurus dari lokasimu</string>
+    <string name="terdekat_data_kosong">Data destinasi belum tersedia. Buka lagi saat terhubung ke internet.</string>
+    <!-- Detail dan Ulasan -->
+    <string name="deskripsi_kosong">Deskripsi belum tersedia.</string>
+    <string name="koordinat_format">Koordinat: %1$.5f, %2$.5f</string>
+    <string name="peta_tidak_ada">Tidak ada aplikasi peta di perangkat ini.</string>
+    <string name="jumlah_ulasan">%1$d ulasan</string>
+    <string name="ulasan_gagal">Ulasan belum bisa dimuat. Periksa koneksi internet.</string>
+    <string name="ulasan_kosong">Belum ada ulasan. Jadilah yang pertama menulis!</string>
+    <string name="ulasan_kirim_gagal">Ulasan gagal dikirim. Silakan coba lagi.</string>
+    <string name="ulasan_masuk_ulang">Silakan keluar lalu masuk lagi untuk menulis ulasan.</string>
+    <string name="dialog_hapus_ulasan">Yakin ingin menghapus ulasan ini?</string>
 </resources>

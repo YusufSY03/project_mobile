@@ -13,10 +13,6 @@ object Konstanta {
     const val KEY_ROLE = "role"
 
     // Key data yang dikirim lewat Intent
-    const val EXTRA_NAMA_DAERAH = "extra_nama_daerah"
-    const val EXTRA_NAMA = "extra_nama"
-    const val EXTRA_DESKRIPSI = "extra_deskripsi"
-    const val EXTRA_GAMBAR = "extra_gambar"
     const val EXTRA_DARI_AWAL = "extra_dari_awal"
     const val EXTRA_SLUG_DAERAH = "extra_slug_daerah"
     const val EXTRA_SLUG = "extra_slug"

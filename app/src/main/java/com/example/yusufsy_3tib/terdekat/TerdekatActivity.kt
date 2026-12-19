@@ -14,21 +14,24 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.yusufsy_3tib.R
-import com.example.yusufsy_3tib.data.dummy.semuaDestinasi
 import com.example.yusufsy_3tib.data.model.DestinasiJarak
+import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.ActivityTerdekatBinding
 import com.example.yusufsy_3tib.util.JarakUtil
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
+import kotlinx.coroutines.launch
 
 class TerdekatActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTerdekatBinding
     private lateinit var lokasiClient: FusedLocationProviderClient
     private lateinit var adapter: TerdekatAdapter
+    private lateinit var repo: WisataRepository
     private val daftarHasil = mutableListOf<DestinasiJarak>()
     private var penanda: CancellationTokenSource? = null
     private var bukaPengaturan = false
@@ -64,6 +67,7 @@ class TerdekatActivity : AppCompatActivity() {
         binding.toolbar.title = "Destinasi Terdekat"
         binding.toolbar.setNavigationOnClickListener { finish() }
 
+        repo = WisataRepository(applicationContext)
         lokasiClient = LocationServices.getFusedLocationProviderClient(this)
         adapter = TerdekatAdapter(daftarHasil)
         binding.rvTerdekat.layoutManager = LinearLayoutManager(this)
@@ -130,7 +134,7 @@ class TerdekatActivity : AppCompatActivity() {
         penanda = tokenBaru
 
         lokasiClient.getCurrentLocation(
-            Priority.PRIORITY_BALANCED_POWER_ACCURACY, tokenBaru.token
+            Priority.PRIORITY_HIGH_ACCURACY, tokenBaru.token
         ).addOnSuccessListener { lokasi ->
             if (isFinishing || isDestroyed) return@addOnSuccessListener
             if (lokasi != null) {
@@ -157,42 +161,63 @@ class TerdekatActivity : AppCompatActivity() {
 
     // Hitung jarak ke tiap destinasi lalu urutkan dari yang terdekat
     private fun urutkanDestinasi(latSaya: Double, lonSaya: Double) {
-        val hasil = semuaDestinasi.map { destinasi ->
-            DestinasiJarak(
-                destinasi,
-                JarakUtil.hitungMeter(latSaya, lonSaya, destinasi.latitude, destinasi.longitude)
-            )
-        }.sortedBy { it.jarakMeter }
+        lifecycleScope.launch {
+            var semua = repo.daftarDestinasi()
+            if (semua.isEmpty()) {
+                // Cache masih kosong: coba ambil dari server sekali
+                repo.sinkron()
+                semua = repo.daftarDestinasi()
+            }
+            if (semua.isEmpty()) {
+                tampilkanDataKosong()
+                return@launch
+            }
 
-        daftarHasil.clear()
-        daftarHasil.addAll(hasil)
-        adapter.notifyDataSetChanged()
-        tampilkanHasil()
+            val hasil = semua.map { destinasi ->
+                DestinasiJarak(
+                    destinasi,
+                    JarakUtil.hitungMeter(latSaya, lonSaya, destinasi.latitude, destinasi.longitude)
+                )
+            }.sortedBy { it.jarakMeter }
+
+            daftarHasil.clear()
+            daftarHasil.addAll(hasil)
+            adapter.notifyDataSetChanged()
+            tampilkanHasil()
+        }
     }
 
     private fun tampilkanMemuat() {
         binding.rvTerdekat.visibility = View.GONE
         binding.layoutStatus.visibility = View.VISIBLE
+        binding.imgStatus.visibility = View.GONE
         binding.progressBar.visibility = View.VISIBLE
         binding.tvStatus.text = "Mencari lokasimu"
         binding.btnAksi.visibility = View.GONE
     }
 
     private fun tampilkanIzinDitolak() {
-        binding.rvTerdekat.visibility = View.GONE
-        binding.layoutStatus.visibility = View.VISIBLE
-        binding.progressBar.visibility = View.GONE
-        binding.tvStatus.setText(R.string.terdekat_izin_ditolak)
+        tampilkanStatus(getString(R.string.terdekat_izin_ditolak))
         binding.btnAksi.text = if (bukaPengaturan) "Buka Pengaturan" else "Izinkan"
-        binding.btnAksi.visibility = View.VISIBLE
     }
 
     private fun tampilkanGagal() {
+        tampilkanStatus(getString(R.string.terdekat_lokasi_gagal))
+        binding.btnAksi.text = "Coba Lagi"
+    }
+
+    private fun tampilkanDataKosong() {
+        tampilkanStatus(getString(R.string.terdekat_data_kosong))
+        binding.btnAksi.text = "Coba Lagi"
+    }
+
+    // Keadaan pesan: ikon, teks, dan tombol aksi
+    private fun tampilkanStatus(pesan: String) {
         binding.rvTerdekat.visibility = View.GONE
         binding.layoutStatus.visibility = View.VISIBLE
         binding.progressBar.visibility = View.GONE
-        binding.tvStatus.setText(R.string.terdekat_lokasi_gagal)
-        binding.btnAksi.text = "Coba Lagi"
+        binding.imgStatus.visibility = View.VISIBLE
+        binding.tvStatus.text = pesan
         binding.btnAksi.visibility = View.VISIBLE
     }
 

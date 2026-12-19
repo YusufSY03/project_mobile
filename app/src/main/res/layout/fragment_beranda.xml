@@ -1,256 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/krem_latar">
 
-    <!-- Header Gelombang -->
-    <View
-        android:id="@+id/viewHeader"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollBeranda"
         android:layout_width="match_parent"
-        android:layout_height="115dp"
-        android:background="@drawable/bg_header_wave"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Toolbar Transparan di atas Header -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@android:color/transparent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/merriweather_extrabold"
-            android:text="@string/app_name"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-    </androidx.appcompat.widget.Toolbar>
-
-    <!-- Konten Scrollable -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/viewHeader">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+            android:orientation="vertical">
 
-            <!-- Sapaan Pengguna -->
-            <TextView
-                android:id="@+id/tvSapaan"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Halo, %s!"
-                android:textColor="@color/biru_danau"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Pilih Daerah"
-                android:textColor="@color/teks_gelap"
-                android:textSize="26sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="16dp"
-                android:text="@string/subtitle_pilih_daerah"
-                android:textColor="@color/teks_abu"
-                android:textSize="14sp" />
-
-            <!-- Grid 2 Kolom untuk Kartu Daerah -->
-            <androidx.gridlayout.widget.GridLayout
-                android:id="@+id/gridDaerah"
+            <!-- Header -->
+            <LinearLayout
+                android:id="@+id/layoutHeader"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:columnCount="2">
+                android:background="@drawable/bg_header_beranda"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="56dp">
 
-                <!-- 1. Bukittinggi -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardBukittinggi"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvNamaAplikasi"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeWidth="0dp">
+                    android:alpha="0.9"
+                    android:fontFamily="@font/merriweather_extrabold"
+                    android:text="@string/app_name"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:id="@+id/imgBukittinggi"
-                            android:layout_width="match_parent"
-                            android:layout_height="110dp"
-                            android:contentDescription="Bukittinggi"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/jam_gadang" />
-
-                        <TextView
-                            android:id="@+id/tvBukittinggi"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="12dp"
-                            android:text="Bukittinggi"
-                            android:textColor="@color/teks_gelap"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 2. Kab. Lima Puluh Kota -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardLimaPuluh"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvSalam"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeWidth="0dp">
+                    android:layout_marginTop="24dp"
+                    android:alpha="0.85"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:id="@+id/imgLimaPuluh"
-                            android:layout_width="match_parent"
-                            android:layout_height="110dp"
-                            android:contentDescription="@string/daerah_lima_puluh_kota"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/lembah_harau" />
-
-                        <TextView
-                            android:id="@+id/tvLimaPuluh"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="12dp"
-                            android:text="@string/daerah_lima_puluh_kota"
-                            android:textColor="@color/teks_gelap"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 3. Kab. Tanah Datar -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardTanahDatar"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvNama"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeWidth="0dp">
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/white"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:id="@+id/imgTanahDatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="110dp"
-                            android:contentDescription="Kab. Tanah Datar"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/pagaruyuang" />
-
-                        <TextView
-                            android:id="@+id/tvTanahDatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="12dp"
-                            android:text="Kab. Tanah Datar"
-                            android:textColor="@color/teks_gelap"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 4. Kab. Pesisir Selatan -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardPesisirSelatan"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvSubsalam"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeWidth="0dp">
+                    android:layout_marginTop="2dp"
+                    android:alpha="0.85"
+                    android:text="@string/beranda_subsalam"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:id="@+id/imgPesisirSelatan"
-                            android:layout_width="match_parent"
-                            android:layout_height="110dp"
-                            android:contentDescription="Kab. Pesisir Selatan"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/mandeh1" />
-
-                        <TextView
-                            android:id="@+id/tvPesisirSelatan"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="12dp"
-                            android:text="Kab. Pesisir Selatan"
-                            android:textColor="@color/teks_gelap"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </androidx.gridlayout.widget.GridLayout>
-
-            <!-- Kartu Destinasi Terdekat -->
+            <!-- Kartu Destinasi Terdekat (menimpa sedikit bagian bawah header) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardTerdekat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="6dp"
-                app:cardBackgroundColor="@color/hijau_muda"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="-32dp"
+                android:layout_marginEnd="20dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -260,11 +89,19 @@
                     android:orientation="horizontal"
                     android:padding="16dp">
 
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:contentDescription="Lokasi"
-                        android:src="@drawable/ic_lokasi" />
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_lingkaran_muda">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Lokasi"
+                            android:src="@drawable/ic_lokasi"
+                            app:tint="@color/hijau_utama" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -274,52 +111,131 @@
                         android:orientation="vertical">
 
                         <TextView
+                            style="@style/Teks.Subjudul"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Destinasi Terdekat"
-                            android:textColor="@color/hijau_gelap"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
+                            android:text="Destinasi Terdekat" />
 
                         <TextView
+                            style="@style/Teks.Keterangan"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/terdekat_deskripsi"
-                            android:textColor="@color/teks_abu"
-                            android:textSize="13sp" />
+                            android:text="@string/terdekat_deskripsi" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Daerah Lainnya (Coming Soon) -->
             <TextView
+                style="@style/Teks.Judul"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp"
-                android:text="DAERAH LAINNYA"
-                android:textColor="@color/teks_abu"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Pilih Daerah" />
 
-            <com.google.android.material.card.MaterialCardView
+            <TextView
+                style="@style/Teks.Isi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="2dp"
+                android:text="@string/subtitle_pilih_daerah" />
+
+            <!-- Keadaan memuat: kotak abu pengisi -->
+            <LinearLayout
+                android:id="@+id/layoutMemuat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/abu_garis"
-                app:cardCornerRadius="16dp"
-                app:strokeWidth="0dp">
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_skeleton" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_skeleton" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_skeleton" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_skeleton" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDaerah"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:padding="14dp" />
+
+            <!-- Keadaan gagal memuat -->
+            <LinearLayout
+                android:id="@+id/layoutKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="Tidak Terhubung"
+                    android:src="@drawable/ic_offline"
+                    app:tint="@color/abu_nonaktif" />
 
                 <TextView
+                    android:id="@+id/tvKosongPesan"
+                    style="@style/Teks.Isi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="20dp"
-                    android:text="@string/card_dummy_padang"
-                    android:textColor="@color/abu_nonaktif"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-            </com.google.android.material.card.MaterialCardView>
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/beranda_gagal" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCobaLagi"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Coba Lagi"
+                    app:icon="@drawable/ic_segarkan"
+                    app:iconTint="@color/hijau_utama" />
+            </LinearLayout>
         </LinearLayout>
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

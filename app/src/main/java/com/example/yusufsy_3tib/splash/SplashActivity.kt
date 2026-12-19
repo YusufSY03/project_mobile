@@ -10,11 +10,14 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.yusufsy_3tib.auth.LoginActivity
 import com.example.yusufsy_3tib.databinding.ActivitySplashBinding
+import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.main.BaseActivity
 import com.example.yusufsy_3tib.onboarding.OnboardingActivity
 import com.example.yusufsy_3tib.util.Konstanta
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 class SplashActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySplashBinding
@@ -32,7 +35,10 @@ class SplashActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
+            // Ambil data terbaru dari Supabase selagi layar pembuka tampil (maksimal menunggu 5 detik)
+            val sinkron = async { WisataRepository(applicationContext).sinkron() }
             delay(2200)
+            withTimeoutOrNull(3000) { sinkron.await() }
 
             val userPref = getSharedPreferences(Konstanta.PREF_USER, Context.MODE_PRIVATE)
             val isLogin = userPref.getBoolean(Konstanta.KEY_IS_LOGIN, false)
