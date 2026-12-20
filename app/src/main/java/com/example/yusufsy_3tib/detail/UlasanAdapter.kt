@@ -4,8 +4,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.yusufsy_3tib.data.remote.dto.UlasanDto
 import com.example.yusufsy_3tib.databinding.ItemDetailUlasanBinding
+import com.example.yusufsy_3tib.util.FotoProfil
 import com.example.yusufsy_3tib.util.TanggalUtil
 
 class UlasanAdapter(
@@ -30,6 +32,18 @@ class UlasanAdapter(
         val nama = item.namaPengunjung?.takeIf { it.isNotBlank() } ?: "Pengunjung"
         with(holder.binding) {
             tvInisial.text = nama.first().uppercaseChar().toString()
+            // Foto penulis (bila ada di HP ini). Visibility selalu diatur ulang karena item didaur ulang.
+            val context = root.context
+            val idPenulis = item.penggunaId
+            if (idPenulis != null && FotoProfil.ada(context, idPenulis)) {
+                imgFotoPengunjung.visibility = View.VISIBLE
+                tvInisial.visibility = View.INVISIBLE
+                FotoProfil.tampilkan(context, idPenulis, imgFotoPengunjung)
+            } else {
+                Glide.with(imgFotoPengunjung).clear(imgFotoPengunjung)
+                imgFotoPengunjung.visibility = View.GONE
+                tvInisial.visibility = View.VISIBLE
+            }
             tvNamaPengunjung.text = nama
             tvRating.text = item.rating.toString()
             tvTanggal.text = TanggalUtil.formatIso(item.createdAt)

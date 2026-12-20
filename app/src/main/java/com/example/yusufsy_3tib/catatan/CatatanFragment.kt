@@ -12,6 +12,7 @@ import com.example.yusufsy_3tib.R
 import com.example.yusufsy_3tib.data.local.AppDatabase
 import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.databinding.FragmentCatatanBinding
+import com.example.yusufsy_3tib.util.Sesi
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,7 +57,7 @@ class CatatanFragment : Fragment() {
 
     private fun fetchCatatan() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val result = db.catatanDao().getAll()
+            val result = db.catatanDao().getAll(Sesi.userId(requireContext()))
             daftarCatatan.clear()
             daftarCatatan.addAll(result)
             adapter.notifyDataSetChanged()

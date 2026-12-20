@@ -14,6 +14,7 @@ import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.data.local.entity.DaerahEntity
 import com.example.yusufsy_3tib.data.local.entity.DestinasiEntity
 import com.example.yusufsy_3tib.data.local.entity.FotoEntity
+import java.io.File
 
 @Database(
     entities = [
@@ -23,7 +24,7 @@ import com.example.yusufsy_3tib.data.local.entity.FotoEntity
         DestinasiEntity::class,
         FotoEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -104,13 +105,43 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Migrasi 5 ke 6: wishlist dan catatan jadi per-pengguna (kolom userId).
+        // Data lama sengaja DIBUANG (tidak dipindah ke akun mana pun): tabel bookmark dibuat ulang
+        // dengan kunci (userId, slug), dan semua catatan lama dihapus beserta file fotonya.
+        private val MIGRASI_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // 1) Tabel bookmark baru berkunci gabungan
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `bookmark_baru` " +
+                        "(`userId` INTEGER NOT NULL, `slug` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`userId`, `slug`))"
+                )
+                // 2) Buang tabel lama, 3) ganti nama tabel baru
+                db.execSQL("DROP TABLE `bookmark_destinasi`")
+                db.execSQL("ALTER TABLE `bookmark_baru` RENAME TO `bookmark_destinasi`")
+                // 4) Hapus file foto catatan lama supaya tidak jadi sampah, lalu kosongkan catatan
+                db.query("SELECT `fotoPath` FROM `catatan_perjalanan` WHERE `fotoPath` IS NOT NULL").use { c ->
+                    while (c.moveToNext()) {
+                        try {
+                            File(c.getString(0)).delete()
+                        } catch (e: Exception) {
+                            // Diabaikan: file yang gagal dihapus tidak menghentikan migrasi
+                        }
+                    }
+                }
+                db.execSQL("DELETE FROM `catatan_perjalanan`")
+                // 5) Kolom pemilik catatan
+                db.execSQL("ALTER TABLE `catatan_perjalanan` ADD COLUMN `userId` INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "jelajah_ranah_db"
-                ).addMigrations(MIGRASI_1_2, MIGRASI_2_3, MIGRASI_3_4, MIGRASI_4_5).build().also { INSTANCE = it }
+                ).addMigrations(MIGRASI_1_2, MIGRASI_2_3, MIGRASI_3_4, MIGRASI_4_5, MIGRASI_5_6).build().also { INSTANCE = it }
             }
     }
 }

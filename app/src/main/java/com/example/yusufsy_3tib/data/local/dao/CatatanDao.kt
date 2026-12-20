@@ -9,8 +9,8 @@ import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 @Dao
 interface CatatanDao {
 
-    @Query("SELECT * FROM catatan_perjalanan ORDER BY createdAt DESC")
-    suspend fun getAll(): List<CatatanEntity>
+    @Query("SELECT * FROM catatan_perjalanan WHERE userId = :userId ORDER BY createdAt DESC")
+    suspend fun getAll(userId: Long): List<CatatanEntity>
 
     @Insert
     suspend fun insert(catatan: CatatanEntity)

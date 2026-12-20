@@ -3,10 +3,12 @@ package com.example.yusufsy_3tib.profil
 import android.app.Activity
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -19,6 +21,7 @@ import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.FragmentProfilBinding
 import com.example.yusufsy_3tib.databinding.ItemMenuProfilBinding
 import com.example.yusufsy_3tib.onboarding.OnboardingActivity
+import com.example.yusufsy_3tib.util.FotoProfil
 import com.example.yusufsy_3tib.util.Konstanta
 import com.example.yusufsy_3tib.util.Sesi
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -37,6 +40,11 @@ class ProfilFragment : Fragment() {
         }
     }
 
+    // Pemilih foto bawaan sistem (tanpa izin penyimpanan) untuk foto profil
+    private val pilihFotoProfil = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null && _binding != null) simpanFotoProfil(uri)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -50,6 +58,9 @@ class ProfilFragment : Fragment() {
         val context = requireContext()
 
         muatKartuAkun()
+        binding.flFotoProfil.setOnClickListener {
+            pilihFotoProfil.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
 
         // Menu
         tambahBaris(R.drawable.ic_profil, getString(R.string.menu_edit_profil), getString(R.string.menu_edit_profil_desc)) {
@@ -90,7 +101,24 @@ class ProfilFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        if (_binding != null) muatStatistik()
+        if (_binding != null) {
+            muatKartuAkun()
+            muatStatistik()
+        }
+    }
+
+    private fun simpanFotoProfil(uri: Uri) {
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val berhasil = FotoProfil.simpan(appContext, Sesi.userId(appContext), uri)
+            if (_binding == null) return@launch
+            if (berhasil) {
+                muatKartuAkun()
+                tampilkanSnackbar(R.string.foto_profil_diperbarui)
+            } else {
+                tampilkanSnackbar(R.string.foto_profil_gagal)
+            }
+        }
     }
 
     // Kartu akun: inisial, nama, username, dan lencana peran
@@ -98,6 +126,16 @@ class ProfilFragment : Fragment() {
         val context = requireContext()
         val nama = Sesi.namaTampilan(context)
         binding.tvInisial.text = nama.first().uppercaseChar().toString()
+        // Foto profil (bila ada) menggantikan inisial
+        val idPengguna = Sesi.userId(context)
+        if (FotoProfil.ada(context, idPengguna)) {
+            binding.imgFotoProfil.visibility = View.VISIBLE
+            binding.tvInisial.visibility = View.INVISIBLE
+            FotoProfil.tampilkan(context, idPengguna, binding.imgFotoProfil)
+        } else {
+            binding.imgFotoProfil.visibility = View.GONE
+            binding.tvInisial.visibility = View.VISIBLE
+        }
         binding.tvNamaProfil.text = nama
         binding.tvUsername.text = "@${Sesi.username(context)}"
         val admin = Sesi.isAdmin(context)
@@ -112,6 +150,7 @@ class ProfilFragment : Fragment() {
     private fun muatStatistik() {
         val appContext = requireContext().applicationContext
         val admin = Sesi.isAdmin(appContext)
+        val idPengguna = Sesi.userId(appContext)
         binding.cardStatWishlist.visibility = if (admin) View.GONE else View.VISIBLE
         binding.cardStatCatatan.visibility = if (admin) View.GONE else View.VISIBLE
         binding.cardStatDestinasi.visibility = if (admin) View.VISIBLE else View.GONE
@@ -128,8 +167,8 @@ class ProfilFragment : Fragment() {
                 jumlahDestinasi = wisata.daftarDestinasi().size
                 jumlahDaerah = wisata.daftarDaerah().size
             } else {
-                jumlahWishlist = db.bookmarkDao().getAllSlug().size
-                jumlahCatatan = db.catatanDao().getAll().size
+                jumlahWishlist = db.bookmarkDao().getAllSlug(idPengguna).size
+                jumlahCatatan = db.catatanDao().getAll(idPengguna).size
             }
             // Fragment bisa saja sudah hancur selama menunggu Room
             val b = _binding ?: return@launch

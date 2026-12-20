@@ -14,6 +14,7 @@ import com.example.yusufsy_3tib.data.model.Destinasi
 import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.FragmentWishlistBinding
 import com.example.yusufsy_3tib.util.Navigasi
+import com.example.yusufsy_3tib.util.Sesi
 import kotlinx.coroutines.launch
 
 class WishlistFragment : Fragment() {
@@ -53,7 +54,7 @@ class WishlistFragment : Fragment() {
     // Ambil slug yang di-bookmark dari Room, lalu cocokkan dengan data destinasi
     private fun muatBookmark() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val slugTersimpan = db.bookmarkDao().getAllSlug()
+            val slugTersimpan = db.bookmarkDao().getAllSlug(Sesi.userId(requireContext()))
             val semua = repo.daftarDestinasi().associateBy { it.slug }
             daftarBookmark = slugTersimpan.mapNotNull { semua[it] }
             tampilkanDaftar()

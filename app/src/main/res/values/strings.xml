@@ -111,4 +111,11 @@
     <string name="edit_profil_sukses">Profil berhasil diperbarui</string>
     <string name="edit_profil_pass_lama_salah">Password lama salah</string>
     <string name="edit_profil_pass_sama">Password baru tidak boleh sama dengan password lama</string>
+    <!-- Foto profil -->
+    <string name="foto_profil_deskripsi">Foto profil, ketuk untuk mengganti</string>
+    <string name="foto_profil_diperbarui">Foto profil diperbarui</string>
+    <string name="foto_profil_gagal">Foto gagal disimpan</string>
+    <string name="foto_profil_dihapus">Foto profil dihapus</string>
+    <string name="edit_profil_ganti_foto">Ganti Foto</string>
+    <string name="edit_profil_hapus_foto">Hapus Foto</string>
 </resources>

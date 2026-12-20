@@ -18,6 +18,7 @@ import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.ActivityDetailBinding
 import com.example.yusufsy_3tib.util.KategoriUtil
 import com.example.yusufsy_3tib.util.Konstanta
+import com.example.yusufsy_3tib.util.Sesi
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.launch
@@ -74,7 +75,7 @@ class DetailActivity : AppCompatActivity() {
                 return@launch
             }
             tampilkan(destinasi)
-            sudahBookmark = db.bookmarkDao().hitung(slug) > 0
+            sudahBookmark = db.bookmarkDao().hitung(Sesi.userId(this@DetailActivity), slug) > 0
             aturIkonBookmark()
         }
     }
@@ -103,19 +104,19 @@ class DetailActivity : AppCompatActivity() {
     private fun ubahBookmark() {
         lifecycleScope.launch {
             if (sudahBookmark) {
-                db.bookmarkDao().hapusBySlug(slug)
+                db.bookmarkDao().hapusBySlug(Sesi.userId(this@DetailActivity), slug)
                 Snackbar.make(binding.coordinatorDetail, R.string.snackbar_wishlist_dihapus, Snackbar.LENGTH_LONG)
                     .setAction(R.string.snackbar_batal) {
                         // Batal: masukkan kembali ke wishlist
                         lifecycleScope.launch {
-                            db.bookmarkDao().insert(BookmarkEntity(slug = slug))
+                            db.bookmarkDao().insert(BookmarkEntity(userId = Sesi.userId(this@DetailActivity), slug = slug))
                             sudahBookmark = true
                             aturIkonBookmark()
                         }
                     }
                     .show()
             } else {
-                db.bookmarkDao().insert(BookmarkEntity(slug = slug))
+                db.bookmarkDao().insert(BookmarkEntity(userId = Sesi.userId(this@DetailActivity), slug = slug))
                 Snackbar.make(binding.coordinatorDetail, R.string.snackbar_wishlist_ditambah, Snackbar.LENGTH_SHORT)
                     .show()
             }

@@ -1,12 +1,11 @@
 package com.example.yusufsy_3tib.data.local.entity
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 
-// Nama tabel tetap, kunci berubah dari nama destinasi menjadi slug
-@Entity(tableName = "bookmark_destinasi")
+// Wishlist per pengguna: kunci gabungan id pengguna + slug destinasi
+@Entity(tableName = "bookmark_destinasi", primaryKeys = ["userId", "slug"])
 data class BookmarkEntity(
-    @PrimaryKey
+    val userId: Long,
     val slug: String,
     val createdAt: Long = System.currentTimeMillis()
 )

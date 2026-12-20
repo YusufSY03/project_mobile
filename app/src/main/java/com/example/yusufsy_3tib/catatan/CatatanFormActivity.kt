@@ -18,6 +18,7 @@ import com.example.yusufsy_3tib.data.local.AppDatabase
 import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.data.repo.WisataRepository
 import com.example.yusufsy_3tib.databinding.ActivityCatatanFormBinding
+import com.example.yusufsy_3tib.util.Sesi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -122,7 +123,8 @@ class CatatanFormActivity : AppCompatActivity() {
                         judul = judul,
                         destinasi = destinasi,
                         isiCatatan = isiCatatan,
-                        fotoPath = fotoPath
+                        fotoPath = fotoPath,
+                        userId = Sesi.userId(this@CatatanFormActivity)
                     )
                 )
                 tersimpan = true

@@ -49,15 +49,33 @@
                     android:orientation="horizontal"
                     android:padding="18dp">
 
-                    <TextView
-                        android:id="@+id/tvInisial"
+                    <!-- Lingkaran foto profil: inisial, atau foto bila sudah dipasang -->
+                    <FrameLayout
+                        android:id="@+id/flFotoProfil"
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:background="@drawable/bg_lingkaran_muda"
-                        android:gravity="center"
-                        android:textColor="@color/hijau_gelap"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                        android:clickable="true"
+                        android:contentDescription="@string/foto_profil_deskripsi"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvInisial"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_lingkaran_muda"
+                            android:gravity="center"
+                            android:textColor="@color/hijau_gelap"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/imgFotoProfil"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
