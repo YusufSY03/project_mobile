@@ -87,4 +87,28 @@
     <string name="admin_slug_ada">Destinasi dengan nama ini sudah ada.</string>
     <string name="admin_koordinat_salah">Isi latitude dan longitude dengan angka.</string>
     <string name="admin_pilih_daerah">Pilih daerah dulu.</string>
+    <!-- Snackbar -->
+    <string name="snackbar_wishlist_dihapus">Dihapus dari Wishlist</string>
+    <string name="snackbar_wishlist_ditambah">Ditambahkan ke Wishlist</string>
+    <string name="snackbar_catatan_dihapus">Catatan dihapus</string>
+    <string name="snackbar_batal">Batal</string>
+    <!-- Statistik Profil -->
+    <string name="statistik_wishlist">Wishlist</string>
+    <string name="statistik_catatan">Catatan</string>
+    <string name="statistik_destinasi">Destinasi</string>
+    <string name="statistik_daerah">Daerah</string>
+    <!-- Edit Profil -->
+    <string name="menu_edit_profil">Edit Profil</string>
+    <string name="menu_edit_profil_desc">Ubah nama dan password</string>
+    <string name="edit_profil_judul">Edit Profil</string>
+    <string name="edit_profil_nama">Nama Tampilan</string>
+    <string name="edit_profil_pass_lama">Password Lama</string>
+    <string name="edit_profil_pass_baru">Password Baru</string>
+    <string name="edit_profil_pass_konfirmasi">Konfirmasi Password Baru</string>
+    <string name="edit_profil_catatan_pass">Kosongkan kolom password bila tidak ingin mengubahnya.</string>
+    <string name="edit_profil_simpan">Simpan</string>
+    <string name="edit_profil_tanpa_perubahan">Tidak ada perubahan</string>
+    <string name="edit_profil_sukses">Profil berhasil diperbarui</string>
+    <string name="edit_profil_pass_lama_salah">Password lama salah</string>
+    <string name="edit_profil_pass_sama">Password baru tidak boleh sama dengan password lama</string>
 </resources>

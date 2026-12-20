@@ -19,3 +19,8 @@ data class UlasanBaru(
     val rating: Int,
     val komentar: String
 )
+
+// Dipakai untuk menyamakan nama di ulasan lama setelah pengguna mengganti nama tampilan
+data class UlasanUbahNama(
+    @SerializedName("nama_pengunjung") val namaPengunjung: String
+)

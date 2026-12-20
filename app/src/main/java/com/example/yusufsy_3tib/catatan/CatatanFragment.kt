@@ -8,9 +8,12 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.yusufsy_3tib.R
 import com.example.yusufsy_3tib.data.local.AppDatabase
 import com.example.yusufsy_3tib.data.local.entity.CatatanEntity
 import com.example.yusufsy_3tib.databinding.FragmentCatatanBinding
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,12 +67,36 @@ class CatatanFragment : Fragment() {
     private fun deleteCatatan(catatan: CatatanEntity) {
         viewLifecycleOwner.lifecycleScope.launch {
             db.catatanDao().delete(catatan)
-            // Hapus juga file foto yang ikut tersimpan
-            catatan.fotoPath?.let { path ->
-                withContext(Dispatchers.IO) { File(path).delete() }
-            }
             fetchCatatan()
+            tampilkanSnackbarHapus(catatan)
         }
+    }
+
+    // Snackbar "Catatan dihapus" + Batal. File foto baru dihapus setelah Snackbar hilang tanpa Batal.
+    private fun tampilkanSnackbarHapus(catatan: CatatanEntity) {
+        val b = _binding ?: return
+        val dao = db.catatanDao()
+        Snackbar.make(b.root, R.string.snackbar_catatan_dihapus, Snackbar.LENGTH_LONG)
+            .setAnchorView(b.fabTambahCatatan)
+            .setAction(R.string.snackbar_batal) {
+                // Batal: masukkan lagi dengan id yang sama agar urutan tetap.
+                // Pakai scope sendiri karena fragment bisa saja sudah hancur.
+                CoroutineScope(Dispatchers.IO).launch {
+                    dao.insert(catatan)
+                    withContext(Dispatchers.Main) {
+                        if (_binding != null) fetchCatatan()
+                    }
+                }
+            }
+            .addCallback(object : Snackbar.Callback() {
+                override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                    if (event == DISMISS_EVENT_ACTION) return
+                    catatan.fotoPath?.let { path ->
+                        CoroutineScope(Dispatchers.IO).launch { File(path).delete() }
+                    }
+                }
+            })
+            .show()
     }
 
     override fun onDestroyView() {

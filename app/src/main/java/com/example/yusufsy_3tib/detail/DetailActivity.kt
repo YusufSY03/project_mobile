@@ -3,7 +3,7 @@ package com.example.yusufsy_3tib.detail
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
+import com.google.android.material.snackbar.Snackbar
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -104,10 +104,20 @@ class DetailActivity : AppCompatActivity() {
         lifecycleScope.launch {
             if (sudahBookmark) {
                 db.bookmarkDao().hapusBySlug(slug)
-                Toast.makeText(this@DetailActivity, "Dihapus dari Wishlist", Toast.LENGTH_SHORT).show()
+                Snackbar.make(binding.coordinatorDetail, R.string.snackbar_wishlist_dihapus, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.snackbar_batal) {
+                        // Batal: masukkan kembali ke wishlist
+                        lifecycleScope.launch {
+                            db.bookmarkDao().insert(BookmarkEntity(slug = slug))
+                            sudahBookmark = true
+                            aturIkonBookmark()
+                        }
+                    }
+                    .show()
             } else {
                 db.bookmarkDao().insert(BookmarkEntity(slug = slug))
-                Toast.makeText(this@DetailActivity, "Ditambahkan ke Wishlist", Toast.LENGTH_SHORT).show()
+                Snackbar.make(binding.coordinatorDetail, R.string.snackbar_wishlist_ditambah, Snackbar.LENGTH_SHORT)
+                    .show()
             }
             sudahBookmark = !sudahBookmark
             aturIkonBookmark()

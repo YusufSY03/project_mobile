@@ -33,6 +33,11 @@ object Sesi {
 
     fun isAdmin(context: Context): Boolean = role(context) == "admin"
 
+    // Hanya nama yang berubah; role, username, dan user_id tetap
+    fun perbaruiNama(context: Context, nama: String) {
+        pref(context).edit().putString(Konstanta.KEY_NAMA_TAMPILAN, nama).apply()
+    }
+
     fun keluar(context: Context) {
         pref(context).edit().clear().apply()
     }

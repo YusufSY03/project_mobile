@@ -17,3 +17,10 @@ data class PenggunaBaru(
     @SerializedName("password_hash") val passwordHash: String,
     @SerializedName("nama_tampilan") val namaTampilan: String
 )
+
+// Data yang dikirim saat mengubah profil. Field null tidak ikut terkirim (Gson membuang null),
+// dan role sengaja tidak ada di sini supaya tidak bisa diubah dari aplikasi.
+data class PenggunaUbah(
+    @SerializedName("nama_tampilan") val namaTampilan: String? = null,
+    @SerializedName("password_hash") val passwordHash: String? = null
+)

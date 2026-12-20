@@ -7,8 +7,10 @@ import com.example.yusufsy_3tib.data.remote.dto.FotoBaru
 import com.example.yusufsy_3tib.data.remote.dto.FotoUbah
 import com.example.yusufsy_3tib.data.remote.dto.PenggunaBaru
 import com.example.yusufsy_3tib.data.remote.dto.PenggunaDto
+import com.example.yusufsy_3tib.data.remote.dto.PenggunaUbah
 import com.example.yusufsy_3tib.data.remote.dto.UlasanBaru
 import com.example.yusufsy_3tib.data.remote.dto.UlasanDto
+import com.example.yusufsy_3tib.data.remote.dto.UlasanUbahNama
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -32,6 +34,9 @@ interface ApiService {
     @Headers("Prefer: return=representation")
     @POST("pengguna")
     suspend fun daftarPengguna(@Body body: PenggunaBaru): Response<List<PenggunaDto>>
+
+    @PATCH("pengguna")
+    suspend fun ubahPengguna(@Query("id") filter: String, @Body body: PenggunaUbah): Response<Unit>
 
     // ---- Data wisata (Part 5) ----
     @GET("daerah")
@@ -65,6 +70,9 @@ interface ApiService {
 
     @DELETE("ulasan")
     suspend fun hapusUlasan(@Query("id") filter: String): Response<Unit>
+
+    @PATCH("ulasan")
+    suspend fun ubahNamaUlasan(@Query("pengguna_id") filter: String, @Body body: UlasanUbahNama): Response<Unit>
 
     // ---- Admin (Part 11) ----
     @POST("destinasi")
